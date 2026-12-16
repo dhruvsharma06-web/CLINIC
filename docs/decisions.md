@@ -12,7 +12,7 @@ Part 4 of the brief was empty, so these defaults were chosen by the lead. Every 
 | Accent | #C2410C deep orange — primary WhatsApp CTA only | 5.2:1 contrast with white text (AA) |
 | Hero | Big animated serif headline + "Where does it hurt?" body map | Part 7 #1, #5 |
 | Signature feature | Pain finder (tap body area → treatment card → WhatsApp with condition pre-filled) | Part 7 #1; confirmed as a current pattern by R1 research |
-| Motion | Medium; Motion `Reveal` + GSAP hero intro; all off under reduced motion | Brief design rules |
+| Motion | Medium; all off under reduced motion (originally Motion + GSAP — **superseded in Round 2: CSS only**) | Brief design rules |
 | Fonts | Fraunces (headings) + Plus Jakarta Sans (body) | One serif + one clean sans (Part 3) |
 | Shape / mode | Rounded (28px cards), light mode | |
 | Data | All client facts in `clinic.ts`; unknowns are `[ADD …]` and render highlighted | No invented data (Part 3 rules) |
@@ -28,3 +28,14 @@ Verified on live sites unless marked.
 - Named, credentialed therapists with photos — physiosolutions.co.uk.
 - Insurance answered up front (FAQ / logos near CTA) — itnycpt.com via zarla.
 - Motion: restrained, feedback-style micro-interactions over decoration (2026 trend pieces).
+
+## 2026-12-16 — Round 2 (performance + completeness)
+
+| Decision | Choice | Why |
+|---|---|---|
+| Animation libraries | **Removed GSAP and Motion**; all motion is CSS (keyframes + transitions) with a tiny IntersectionObserver hook | Brief: "If an effect hurts readability or speed, drop it." Lighthouse mobile perf 81 → 95–100, TBT 590 → ~10–250 ms, JS −63 KB gz. Same effects kept |
+| Hidden-until-revealed states | Only under `html.js` (inline script) **and** `prefers-reduced-motion: no-preference` | Content is never stuck invisible without JS or for reduced-motion users (tested) |
+| Hero animation | Transform-only (no opacity fade) on first paint | Largest Contentful Paint 2.6 s → 1.0 s |
+| Mobile navigation | Menu button + 2-column link grid (Escape / link tap / desktop resize closes it) | Reviewer finding; brief's sections reachable on phones |
+| Body map | 5 hotspots (knees merged) in a fixed 160×320 box, ≥45 px apart | Lighthouse target-size audit (WCAG 2.2) |
+| Share image / icons | Build-time `opengraph-image`, `twitter-image`, `apple-icon`, `icon.svg`; served from route handlers at `/og.png` and `/apple-touch-icon.png` (paths end in .png); `trailingSlash` removed from vercel.json | Extensionless image files would be served as octet-stream (blocked by nosniff) or redirected to a 404 on some hosts |

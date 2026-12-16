@@ -256,3 +256,58 @@ test.describe('content never stuck invisible', () => {
     await ctx.close();
   });
 });
+
+test.describe('mobile menu', () => {
+  test('opens, navigates, closes; Escape closes', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: 'Open menu' });
+    await expect(toggle).toBeVisible();
+    await expect(page.locator('#mobile-menu')).toBeHidden();
+    await toggle.click();
+    await expect(page.locator('#mobile-menu')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
+    await page.locator('#mobile-menu').getByRole('link', { name: 'Visit' }).click();
+    await expect(page.locator('#mobile-menu')).toBeHidden();
+    await expect(page).toHaveURL(/#visit$/);
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#mobile-menu')).toBeHidden();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(overflow).toBeLessThanOrEqual(360);
+  });
+
+  test('menu toggle hidden on desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeHidden();
+  });
+});
+
+test.describe('metadata assets', () => {
+  test('share image, icons, robots and sitemap are emitted', async ({ request }) => {
+    const minBytes: Record<string, number> = {
+      '/og.png': 5000, '/apple-touch-icon.png': 500,
+      '/icon.svg': 100, '/robots.txt': 30, '/sitemap.xml': 80,
+    };
+    for (const [p, min] of Object.entries(minBytes)) {
+      const r = await request.get(p);
+      expect(r.status(), p).toBe(200);
+      expect((await r.body()).length, p).toBeGreaterThan(min);
+    }
+    const robots = await (await request.get('/robots.txt')).text();
+    expect(robots).toContain('Sitemap:');
+  });
+});
+
+test('share image and icons are referenced with correct types', async ({ page, request }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og\.png$/);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', /\/og\.png$/);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/apple-touch-icon.png');
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /icon\.svg/);
+  for (const p of ['/og.png', '/apple-touch-icon.png']) {
+    const r = await request.get(p);
+    expect(r.headers()['content-type'], p).toContain('image/png');
+  }
+});

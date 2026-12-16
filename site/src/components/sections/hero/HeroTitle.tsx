@@ -10,7 +10,7 @@ export function HeroTitle({ text }: { text: string }) {
       {words.map((w, i) => (
         <span key={i}>
           <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-            <span className="hw inline-block" style={{ animationDelay: `${0.1 + i * 0.12}s` }}>
+            <span className="hw inline-block" style={{ animationDelay: `${0.05 + i * 0.08}s` }}>
               {w}
             </span>
           </span>

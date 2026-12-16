@@ -1,15 +1,9 @@
-"use client";
-
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import type { CSSProperties } from "react";
 import { clinic } from "@/content/clinic";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { T } from "@/components/ui/Ph";
 import { CountUp } from "./CountUp";
-
-gsap.registerPlugin(useGSAP);
 
 const R = 44;
 const C = 2 * Math.PI * R;
@@ -18,29 +12,15 @@ const RING_MAX_YEARS = 40; // visual scale only
 /** Two small bento tiles: years of experience (ring) and "Since year". Never invents numbers. */
 export function StatTiles() {
   const { yearsExperience, sinceYear } = clinic.stats;
-  const ring = useRef<SVGCircleElement>(null);
-  const root = useRef<HTMLDivElement>(null);
   const offset = yearsExperience == null ? C : C * (1 - Math.min(yearsExperience / RING_MAX_YEARS, 1));
 
-  useGSAP(
-    () => {
-      if (yearsExperience == null || !ring.current) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(ring.current, { strokeDashoffset: C, duration: 1.6, ease: "power2.out" });
-      });
-    },
-    { scope: root, dependencies: [yearsExperience] },
-  );
-
   return (
-    <div ref={root} className="grid grid-cols-2 gap-4 sm:gap-5">
+    <div className="grid grid-cols-2 gap-4 sm:gap-5">
       <Card tone="white" className="flex flex-col items-center justify-center gap-3 !p-5 text-center sm:!p-6">
         <div className="relative size-28 sm:size-32">
           <svg viewBox="0 0 100 100" className="size-full -rotate-90" aria-hidden>
             <circle cx="50" cy="50" r={R} fill="none" strokeWidth="8" className="stroke-brand-100" />
             <circle
-              ref={ring}
               cx="50"
               cy="50"
               r={R}
@@ -49,7 +29,8 @@ export function StatTiles() {
               strokeLinecap="round"
               strokeDasharray={yearsExperience == null ? "4 9" : C}
               strokeDashoffset={yearsExperience == null ? 0 : offset}
-              className={yearsExperience == null ? "stroke-brand-300" : "stroke-brand-500"}
+              className={yearsExperience == null ? "stroke-brand-300" : "ring-draw stroke-brand-500"}
+              style={{ "--c": C } as CSSProperties}
             />
           </svg>
           <div className="absolute inset-0 flex items-center justify-center font-serif text-4xl font-semibold text-brand-800 sm:text-5xl">

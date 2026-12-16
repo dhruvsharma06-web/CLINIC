@@ -32,7 +32,9 @@ export type IconName =
   | "activity"
   | "map"
   | "phone"
-  | "whatsapp";
+  | "whatsapp"
+  | "menu"
+  | "close";
 
 export type Treatment = {
   id: string;

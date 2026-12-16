@@ -1,7 +1,4 @@
-"use client";
-
-import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
-import { motion } from "motion/react";
+import type { CSSProperties } from "react";
 
 const PINS = [
   { x: 90, y: 70 },
@@ -10,9 +7,8 @@ const PINS = [
   { x: 320, y: 220 },
 ];
 
-/** Stylised abstract map. Pins drop in on scroll; static under reduced motion. */
+/** Stylised abstract map. Pins drop in (CSS) when the parent Reveal enters view; static under reduced motion. */
 export function PinMap() {
-  const reduce = useReducedMotionSafe();
   return (
     <svg
       viewBox="0 0 400 280"
@@ -38,17 +34,10 @@ export function PinMap() {
             <circle cx="0" cy="-23" r="5" className="fill-brand-50" />
           </g>
         );
-        if (reduce) return <g key={i}>{pin}</g>;
         return (
-          <motion.g
-            key={i}
-            initial={{ y: -50, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-            transition={{ type: "spring", stiffness: 220, damping: 14, delay: 0.3 + i * 0.18 }}
-          >
+          <g key={i} className="pin-drop" style={{ "--d": `${0.3 + i * 0.18}s` } as CSSProperties}>
             {pin}
-          </motion.g>
+          </g>
         );
       })}
     </svg>

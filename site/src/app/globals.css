@@ -101,16 +101,18 @@ h1, h2, h3 {
 }
 
 /* Hero headline word rise (CSS so it runs on first paint, no hydration flash) */
+/* Transform-only (no opacity) so the headline is painted immediately for LCP; the
+   overflow mask on the parent span does the reveal. */
 @keyframes hw-in {
-  from { transform: translateY(110%); opacity: 0; }
-  to { transform: none; opacity: 1; }
+  from { transform: translateY(105%); }
+  to { transform: none; }
 }
-.hw { animation: hw-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hw { animation: hw-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 /* Above-the-fold cards: CSS rise on first paint (never hidden waiting for JS) */
 @keyframes rise-in {
-  from { transform: translateY(16px) scale(0.98); opacity: 0; }
-  to { transform: none; opacity: 1; }
+  from { transform: translateY(16px) scale(0.98); }
+  to { transform: none; }
 }
 .rise { animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
@@ -128,6 +130,41 @@ h1, h2, h3 {
   }
 }
 
+/* Hero blobs: slow drift */
+@keyframes blob-a { to { transform: translate(80px, -50px) scale(1.15); } }
+@keyframes blob-b { to { transform: translate(-70px, 60px) scale(1.15); } }
+@keyframes blob-c { to { transform: translate(80px, -50px) scale(1.15); } }
+.blob { will-change: transform; }
+.blob-a { animation: blob-a 14s ease-in-out infinite alternate; }
+.blob-b { animation: blob-b 18s ease-in-out infinite alternate; }
+.blob-c { animation: blob-c 22s ease-in-out infinite alternate; }
+
+/* Experience ring draws on load (--c = circumference) */
+@keyframes ring-draw { from { stroke-dashoffset: var(--c); } }
+.ring-draw { animation: ring-draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
+
+/* Pain finder result crossfade (element is re-keyed on change) */
+@keyframes swap-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.swap-in { animation: swap-in 0.28s ease-out both; }
+
+/* Map pins drop in when the parent .reveal gets .in (JS only; visible otherwise) */
+@keyframes pin-drop {
+  0% { transform: translateY(-50px); opacity: 0; }
+  60% { transform: translateY(6px); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pin-drop { opacity: 0; }
+  .js .in .pin-drop { animation: pin-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+
+  /* Steps connector draws on scroll (pathLength=1) */
+  .js .draw-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .js .in .draw-line { stroke-dashoffset: 0; }
+}
+
 @keyframes drop-in {
   from { transform: translateY(-100%); opacity: 0; }
   to { transform: none; opacity: 1; }
@@ -136,6 +173,7 @@ h1, h2, h3 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .ring-draw, .blob { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;

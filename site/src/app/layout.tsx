@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { clinic, isPlaceholder } from "@/content/clinic";
 import { clinicJsonLd } from "@/lib/schema";
+import { OG_ALT, OG_SIZE } from "@/lib/images";
 import "./globals.css";
 
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], display: "swap" });
@@ -17,8 +18,17 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, type: "website", locale: "en_IN", siteName: name },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    locale: "en_IN",
+    siteName: name,
+    images: [{ url: "/og.png", ...OG_SIZE, alt: OG_ALT, type: "image/png" }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [{ url: "/og.png", alt: OG_ALT }] },
+  // Declared explicitly: setting `icons` in config replaces the file-based icon.svg link.
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#186361" };

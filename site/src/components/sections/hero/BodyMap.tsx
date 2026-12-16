@@ -8,18 +8,18 @@ type Spot = { id: string; area: Area; label: string; name: string; x: number; y:
 
 /** Positions are % of the 200×400 figure box. */
 const SPOTS: Spot[] = [
-  { id: "neck", area: "neck", label: "Neck", name: "Neck", x: 50, y: 15.5 },
-  { id: "shoulder-l", area: "shoulder", label: "Shoulder", name: "Right shoulder", x: 29, y: 22 },
-  { id: "shoulder-r", area: "shoulder", label: "Shoulder", name: "Left shoulder", x: 71, y: 22 },
-  { id: "back", area: "back", label: "Back", name: "Back", x: 50, y: 35 },
-  { id: "knee-l", area: "knee", label: "Knee", name: "Right knee", x: 41, y: 69 },
-  { id: "knee-r", area: "knee", label: "Knee", name: "Left knee", x: 59, y: 69 },
+  // Positions are % of a 160×320px box; every pair is ≥44px apart (WCAG target spacing).
+  { id: "neck", area: "neck", label: "Neck", name: "Neck", x: 50, y: 15 },
+  { id: "shoulder-l", area: "shoulder", label: "Shoulder", name: "Right shoulder", x: 28, y: 24 },
+  { id: "shoulder-r", area: "shoulder", label: "Shoulder", name: "Left shoulder", x: 72, y: 24 },
+  { id: "back", area: "back", label: "Back", name: "Back", x: 50, y: 37 },
+  { id: "knees", area: "knee", label: "Knees", name: "Knees", x: 50, y: 75 },
 ];
 
 /** Friendly front-view figure with tappable hotspots (real buttons, 44px hit area). */
 export function BodyMap({ value, onSelect }: { value: Area; onSelect: (a: Area) => void }) {
   return (
-    <div className="relative mx-auto aspect-[1/2] w-32 shrink-0 sm:w-36 lg:w-40">
+    <div className="relative mx-auto aspect-[1/2] w-40 shrink-0">
       <svg viewBox="0 0 200 400" className="size-full" aria-hidden>
         <defs>
           <linearGradient id="bm-fill" x1="0" x2="0" y1="0" y2="1">

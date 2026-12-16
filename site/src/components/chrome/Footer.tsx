@@ -1,4 +1,5 @@
 import { clinic } from "@/content/clinic";
+import { Year } from "./Year";
 import { EXTERNAL, extAttrs, directionsHref, externalHref, telHref, whatsappHref } from "@/lib/links";
 import { T } from "@/components/ui/Ph";
 import { Icon } from "@/components/ui/Icon";
@@ -104,7 +105,7 @@ export function Footer() {
             Reg. No. <T v={clinic.doctor.registrationNo} />
           </p>
           <p>
-            &copy; {year} <T v={clinic.name} />
+            &copy; <Year fallback={year} /> <T v={clinic.name} />
           </p>
           <p>{clinic.site.credit}</p>
         </div>
