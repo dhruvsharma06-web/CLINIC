@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+.env*
+screenshots/
+test-results/
+playwright-report/
