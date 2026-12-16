@@ -1,6 +1,6 @@
 # CLINIC — static clinic website
 
-App lives in `site/` (Next.js 16.5 App Router, Tailwind 4, CSS-only animation, static export → `site/out/`).
+App lives in `site/` (Next.js 16.5 App Router, Tailwind 4, GSAP + Lenis + three.js motion, static export → `site/out/`).
 Host: Cloudflare Pages (default for paid client sites) or Vercel. No server features (no API routes, ISR, middleware).
 
 Next.js 16 differs from training data: read `site/node_modules/next/dist/docs/` before using unfamiliar APIs.
@@ -22,6 +22,6 @@ Next.js 16 differs from training data: read `site/node_modules/next/dist/docs/` 
 - One base hue (brand-50…950) + accent only on the primary WhatsApp CTA (`WhatsAppButton`).
 - All CTAs use `src/lib/links.ts` builders (wa.me / tel: / maps). No hard-coded numbers or URLs.
 - Everything in cards (`Card`), big type (body ≥16px), visuals over text, no paragraph > 2 lines.
-- Motion is CSS only (see `globals.css`): `Reveal` for scroll reveals, `useInView` for other `.in`-triggered effects. Hidden start states must be gated on `.js` + `prefers-reduced-motion: no-preference`. No GSAP/Motion (removed for performance, see docs/decisions.md).
+- Motion: CSS for simple reveals (`Reveal`, `useInView`); GSAP + ScrollTrigger (`useGSAP` + `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`), Lenis (`SmoothScroll`) and three.js/R3F (`components/three`, lazy, client-only) for scroll scenes and 3D. Hidden start states only inside JS/no-preference gates; content must stay visible with JS off and under reduced motion. Never leave a `transform` on page wrappers (breaks ScrollTrigger pins).
 - Tap targets ≥44px, visible focus, alt text on every image, mobile-first from 360px.
 - Never commit, push or deploy without the user's OK.

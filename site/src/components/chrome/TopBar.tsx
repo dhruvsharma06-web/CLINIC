@@ -1,33 +1,28 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { clinic, isPlaceholder } from "@/content/clinic";
+import { ROUTES, isActive } from "@/lib/routes";
 import { telHref } from "@/lib/links";
-import { T } from "@/components/ui/Ph";
 import { Icon } from "@/components/ui/Icon";
-import { CallButton, WhatsAppButton } from "@/components/ui/Buttons";
-
-const NAV = [
-  { href: "#treatments", label: "Treatments" },
-  { href: "#about", label: "About" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#visit", label: "Visit" },
-];
+import { WhatsAppButton } from "@/components/ui/Buttons";
+import { Logo } from "./Logo";
 
 export function TopBar() {
+  const pathname = usePathname() ?? "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu on Escape or when the viewport grows to desktop.
+  // Close the mobile menu on Escape or growing to desktop (links close it on tap).
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -45,55 +40,49 @@ export function TopBar() {
     };
   }, [open]);
 
-  const monogram = isPlaceholder(clinic.name) ? "C" : clinic.name.trim().charAt(0).toUpperCase();
-  const solid = scrolled || open;
-
   return (
-    <header
-      className={`drop-in fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
-        solid ? "glass shadow-[0_8px_24px_-12px_rgb(10_38_38/0.25)]" : "border border-transparent bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-3 sm:px-6">
-        <a href="#top" className="flex min-h-11 min-w-0 items-center gap-2.5 font-semibold text-brand-950">
-          <span
-            aria-hidden="true"
-            className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-700 text-lg font-bold text-white"
-          >
-            {monogram}
-          </span>
-          <span className="min-w-0 max-w-[9rem] truncate text-base sm:max-w-none sm:text-lg">
-            <T v={clinic.name} />
-          </span>
-        </a>
+    <header className="drop-in fixed inset-x-0 top-0 z-40">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 transition-[padding] duration-300 sm:px-6 ${
+          scrolled ? "md:py-2.5" : "md:py-4"
+        }`}
+      >
+        <div className={`rounded-full px-2 py-0.5 transition-colors duration-300 ${scrolled || open ? "glass shadow-[var(--shadow-float)]" : ""}`}>
+          <Logo />
+        </div>
 
-        <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-1">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <a
-                  href={n.href}
-                  className="inline-flex min-h-11 items-center rounded-full px-3 text-base font-medium text-brand-900 transition-colors hover:bg-brand-100 lg:px-4"
-                >
-                  {n.label}
-                </a>
-              </li>
-            ))}
+        {/* Desktop tabs: floating pill */}
+        <nav aria-label="Pages" className="hidden md:block">
+          <ul className="glass flex items-center gap-1 rounded-full p-1.5 shadow-[var(--shadow-float)]">
+            {ROUTES.map((r) => {
+              const on = isActive(pathname, r.href);
+              return (
+                <li key={r.href}>
+                  <Link
+                    href={r.href}
+                    aria-current={on ? "page" : undefined}
+                    className={`relative inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-[0.95rem] font-medium transition-[background-color,color,box-shadow] duration-300 ${
+                      on ? "bg-white text-ink shadow-[0_2px_10px_-4px_rgb(23_32_51/0.25)]" : "text-ink-soft hover:text-ink"
+                    }`}
+                  >
+                    {on && <span aria-hidden className="size-1.5 rounded-full bg-brand-700" />}
+                    {r.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {/* Desktop: booking and phone as equals */}
-          <CallButton className="max-md:hidden">Call</CallButton>
-          <WhatsAppButton className="max-md:hidden" />
-          {/* Mobile: compact */}
           <a
             href={telHref()}
             aria-label="Call the clinic"
-            className="inline-flex size-11 items-center justify-center rounded-full bg-surface text-brand-900 ring-1 ring-brand-200 hover:bg-brand-100 md:hidden"
+            className="glass inline-flex size-11 items-center justify-center rounded-full text-ink shadow-[var(--shadow-float)] transition-transform hover:-translate-y-0.5"
           >
             <Icon name="phone" className="size-5" />
           </a>
+          <WhatsAppButton className="max-md:hidden">Book on WhatsApp</WhatsAppButton>
           <WhatsAppButton className="min-h-11 px-4! md:hidden">Book</WhatsAppButton>
           <button
             ref={toggleRef}
@@ -102,31 +91,33 @@ export function TopBar() {
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
-            className="inline-flex size-11 items-center justify-center rounded-full bg-brand-900 text-brand-50 hover:bg-brand-800 md:hidden"
+            className="glass inline-flex size-11 items-center justify-center rounded-full text-ink shadow-[var(--shadow-float)] md:hidden"
           >
             <Icon name={open ? "close" : "menu"} className="size-5" />
           </button>
         </div>
       </div>
 
-      <nav
-        id="mobile-menu"
-        aria-label="Mobile"
-        hidden={!open}
-        className="border-t border-brand-100 px-4 pb-4 pt-2 md:hidden"
-      >
-        <ul className="grid grid-cols-2 gap-2">
-          {NAV.map((n) => (
-            <li key={n.href}>
-              <a
-                href={n.href}
-                onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center rounded-2xl bg-surface px-4 text-base font-semibold text-brand-900 ring-1 ring-brand-100 hover:bg-brand-100"
-              >
-                {n.label}
-              </a>
-            </li>
-          ))}
+      <nav id="mobile-menu" aria-label="Pages (mobile)" hidden={!open} className="px-4 md:hidden">
+        <ul className="glass swap-in grid gap-1.5 rounded-3xl p-2 shadow-[var(--shadow-lift)]">
+          {ROUTES.map((r) => {
+            const on = isActive(pathname, r.href);
+            return (
+              <li key={r.href}>
+                <Link
+                  href={r.href}
+                  aria-current={on ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`flex min-h-12 items-center justify-between rounded-2xl px-4 text-base font-semibold ${
+                    on ? "bg-white text-ink" : "text-ink-soft hover:bg-white/70"
+                  }`}
+                >
+                  {r.label}
+                  {on && <span aria-hidden className="size-2 rounded-full bg-brand-700" />}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </header>

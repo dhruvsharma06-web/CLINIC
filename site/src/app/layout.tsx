@@ -1,12 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { clinic, isPlaceholder } from "@/content/clinic";
 import { clinicJsonLd } from "@/lib/schema";
 import { OG_ALT, OG_SIZE } from "@/lib/images";
+import { TopBar } from "@/components/chrome/TopBar";
+import { Footer } from "@/components/chrome/Footer";
+import { StickyBar } from "@/components/chrome/StickyBar";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "./globals.css";
 
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], display: "swap" });
-const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  display: "swap",
+});
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 
 const name = isPlaceholder(clinic.name) ? "Physiotherapy Clinic" : clinic.name;
 const where = isPlaceholder(clinic.locality) ? "" : ` in ${clinic.locality}`;
@@ -15,7 +25,7 @@ const description = `Physiotherapy for back, neck, knee, shoulder and sports inj
 
 export const metadata: Metadata = {
   metadataBase: new URL(clinic.site.url),
-  title,
+  title: { default: title, template: `%s | ${name}` },
   description,
   alternates: { canonical: "/" },
   openGraph: {
@@ -28,14 +38,17 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images: [{ url: "/og.png", alt: OG_ALT }] },
   // Declared explicitly: setting `icons` in config replaces the file-based icon.svg link.
-  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
+  // Demo builds are kept out of search results.
+  robots: clinic.demo ? { index: false, follow: false } : undefined,
+  icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#186361" };
+export const viewport: Viewport = { themeColor: "#f0f5f2" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const jsonLd = clinicJsonLd();
   return (
-    <html lang="en" className={`${fraunces.variable} ${jakarta.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable} antialiased`} suppressHydrationWarning>
       <head>
         {/* Marks JS as available before first paint so scroll-reveal hidden states only apply with JS. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
@@ -43,16 +56,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand-900 focus:px-5 focus:py-3 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white"
         >
           Skip to content
         </a>
-        {children}
-        <script
-          type="application/ld+json"
-          // JSON-LD built from our own static config at build time (no user input).
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicJsonLd()).replace(/</g, "\\u003c") }}
-        />
+        <div aria-hidden className="backdrop" />
+        <SmoothScroll />
+        <TopBar />
+        <main id="main" className="pb-24 md:pb-0">
+          {children}
+        </main>
+        <Footer />
+        <StickyBar />
+        {jsonLd && (
+          <script
+            type="application/ld+json"
+            // JSON-LD built from our own static config at build time (no user input).
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+          />
+        )}
       </body>
     </html>
   );

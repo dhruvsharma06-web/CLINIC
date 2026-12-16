@@ -1,113 +1,108 @@
+import Link from "next/link";
 import { clinic } from "@/content/clinic";
-import { Year } from "./Year";
-import { EXTERNAL, extAttrs, directionsHref, externalHref, telHref, whatsappHref } from "@/lib/links";
+import { ROUTES } from "@/lib/routes";
+import { directionsHref, extAttrs, externalHref, telHref, whatsappHref } from "@/lib/links";
 import { T } from "@/components/ui/Ph";
-import { Icon } from "@/components/ui/Icon";
-import { Card } from "@/components/ui/Card";
+import { LogoMark } from "./Logo";
+import { Year } from "./Year";
 
 const SOCIAL = [
-  { label: "Instagram", url: clinic.social.instagram },
-  { label: "Facebook", url: clinic.social.facebook },
-  { label: "Google", url: clinic.social.google },
-  { label: "Practo", url: clinic.social.practo },
-];
+  { key: "instagram", label: "Instagram" },
+  { key: "facebook", label: "Facebook" },
+  { key: "google", label: "Google" },
+  { key: "practo", label: "Practo" },
+] as const;
 
-const linkCls =
-  "inline-flex min-h-11 items-center gap-3 rounded-xl text-lg font-medium text-brand-50 underline-offset-4 hover:underline";
+const linkCls = "inline-flex min-h-11 items-center text-ink-soft transition-colors hover:text-ink";
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const mail = clinic.contact.email;
-  const mailHref = externalHref(mail) ? `mailto:${mail}` : null;
-
   return (
-    <footer id="footer" className="bg-brand-950 pb-24 text-brand-50 md:pb-0">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <Card as="section" tone="deep" aria-labelledby="f-contact" className="bg-brand-900">
-            <h2 id="f-contact" className="mb-4 text-2xl text-white">
-              Contact
-            </h2>
-            <ul className="space-y-1">
-              <li>
-                <a href={telHref()} className={linkCls}>
-                  <Icon name="phone" className="size-5 shrink-0" />
-                  <T v={clinic.contact.phoneDisplay} />
-                </a>
-              </li>
-              <li>
-                <a href={whatsappHref()} {...extAttrs(whatsappHref())} className={linkCls}>
-                  <Icon name="whatsapp" className="size-5 shrink-0" />
-                  WhatsApp us
-                </a>
-              </li>
-              <li>
-                {mailHref ? (
-                  <a href={mailHref} className={`${linkCls} break-all`}>
-                    {mail}
-                  </a>
-                ) : (
-                  <span className="inline-flex min-h-11 items-center text-lg">
-                    <T v={mail} />
-                  </span>
-                )}
-              </li>
-            </ul>
-          </Card>
-
-          <Card as="section" tone="deep" aria-labelledby="f-address" className="bg-brand-900">
-            <h2 id="f-address" className="mb-4 text-2xl text-white">
-              Find us
-            </h2>
-            <p className="flex items-start gap-3 text-lg">
-              <Icon name="map" className="mt-1 size-5 shrink-0" />
-              <span>
-                <T v={clinic.address.line} />
-                <br />
-                <T v={clinic.address.landmark} />
-              </span>
-            </p>
-            <a href={directionsHref()} {...extAttrs(directionsHref())} className={`${linkCls} mt-3`}>
-              Get directions
-            </a>
-          </Card>
-
-          <Card
-            as="nav"
-            tone="deep"
-            aria-label="Social links"
-            className="bg-brand-900 md:col-span-2 lg:col-span-1"
-          >
-            <h2 className="mb-4 text-2xl text-white">Follow us</h2>
-            <ul className="grid grid-cols-2 gap-x-4">
-              {SOCIAL.map((s) => {
-                const href = externalHref(s.url);
-                return (
-                  <li key={s.label}>
-                    {href ? (
-                      <a href={href} {...EXTERNAL} className={linkCls}>
-                        {s.label}
-                      </a>
-                    ) : (
-                      <span className="inline-flex min-h-11 items-center text-lg">
-                        <T v={`[ADD ${s.label.toUpperCase()} URL]`} />
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </Card>
+    <footer id="footer" className="mt-12 border-t border-line bg-white/60 pb-28 backdrop-blur-sm md:pb-0">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <div className="flex items-center gap-3">
+            <LogoMark className="size-11" />
+            <div>
+              <p className="font-serif text-2xl text-ink">{clinic.name}</p>
+              <p className="text-base text-ink-soft">
+                Physiotherapy in <T v={clinic.locality} />, <T v={clinic.city} />
+              </p>
+            </div>
+          </div>
+          <p className="mt-6 max-w-md text-base text-ink-mute">
+            Reg. No. <T v={clinic.doctor.registrationNo} /> · <T v={clinic.doctor.name} />, <T v={clinic.doctor.degrees} />
+          </p>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 text-base text-brand-200 sm:flex-row sm:items-center sm:justify-between">
+        <nav aria-label="Footer" className="md:col-span-2">
+          <p className="eyebrow mb-3">Pages</p>
+          <ul>
+            {ROUTES.map((r) => (
+              <li key={r.href}>
+                <Link href={r.href} className={linkCls}>
+                  {r.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="md:col-span-2">
+          <p className="eyebrow mb-3">Contact</p>
+          <ul>
+            <li>
+              <a href={telHref()} className={linkCls}>
+                <T v={clinic.contact.phoneDisplay} />
+              </a>
+            </li>
+            <li>
+              <a href={whatsappHref()} {...extAttrs(whatsappHref())} className={linkCls}>
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href={directionsHref()} {...extAttrs(directionsHref())} className={linkCls}>
+                Directions
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <p className="eyebrow mb-3">Follow</p>
+          <ul className="flex flex-wrap gap-x-5">
+            {SOCIAL.map((s) => {
+              const href = externalHref(clinic.social[s.key]);
+              return (
+                <li key={s.key}>
+                  {href ? (
+                    <a href={href} {...extAttrs(href)} className={linkCls}>
+                      {s.label}
+                    </a>
+                  ) : (
+                    <span className="inline-flex min-h-11 items-center">
+                      <T v={`[ADD ${s.label.toUpperCase()} URL]`} />
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-sm text-ink-mute sm:px-6 md:flex-row md:items-center md:justify-between">
           <p>
-            Reg. No. <T v={clinic.doctor.registrationNo} />
+            &copy; <Year fallback={year} /> {clinic.name} · {clinic.site.credit}
           </p>
-          <p>
-            &copy; <Year fallback={year} /> <T v={clinic.name} />
-          </p>
-          <p>{clinic.site.credit}</p>
+          {clinic.demo && (
+            <p className="max-w-xl md:text-right">
+              <span className="mr-2 rounded-full bg-brand-100 px-2 py-0.5 font-semibold text-brand-800">Demo</span>
+              Fictional clinic for a website showcase. Names, numbers, prices and reviews are sample content. Not medical advice.
+            </p>
+          )}
         </div>
       </div>
     </footer>

@@ -8,7 +8,9 @@ const DAY_MAP: Record<string, string> = {
   Fri: "Friday", Sat: "Saturday", Sun: "Sunday",
 };
 
+/** Returns null in demo mode: never publish business data for a fictional clinic. */
 export function clinicJsonLd() {
+  if (clinic.demo) return null;
   const { stats, address, contact, social } = clinic;
   const hours = clinic.hours
     .filter((h) => !isPlaceholder(h.hours) && h.hours !== "Closed")

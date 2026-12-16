@@ -29,7 +29,7 @@ export function StickyBar() {
     >
       <div className="mx-auto grid max-w-lg grid-cols-2 gap-3">
         <CallButton className="w-full px-3!">Call</CallButton>
-        <WhatsAppButton className="w-full px-3!">Book on WhatsApp</WhatsAppButton>
+        <WhatsAppButton className="w-full px-3!">Book now</WhatsAppButton>
       </div>
     </div>
   );

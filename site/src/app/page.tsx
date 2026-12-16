@@ -1,34 +1,22 @@
-import { TopBar } from "@/components/chrome/TopBar";
-import { StickyBar } from "@/components/chrome/StickyBar";
-import { Footer } from "@/components/chrome/Footer";
-import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Treatments } from "@/components/sections/Treatments";
-import { HomeVisits } from "@/components/sections/HomeVisits";
-import { WhyUs } from "@/components/sections/WhyUs";
-import { Steps } from "@/components/sections/Steps";
-import { Reviews } from "@/components/sections/Reviews";
-import { Faq } from "@/components/sections/Faq";
-import { Visit } from "@/components/sections/Visit";
+import { Hero } from "@/components/home/Hero";
+import { Explorer } from "@/components/home/Explorer";
+import { StatsBand } from "@/components/home/StatsBand";
+import { Journey } from "@/components/home/Journey";
+import { Doctor } from "@/components/home/Doctor";
+import { ReviewsMarquee } from "@/components/home/ReviewsMarquee";
+import { CtaBand } from "@/components/home/CtaBand";
 
-/** Section order is fixed by the brief (Part 3). Do not reorder without the lead. */
+/** Home. Section order owned by the lead. */
 export default function Home() {
   return (
     <>
-      <TopBar />
-      <main id="main" className="pb-24 md:pb-0">
-        <Hero />
-        <About />
-        <Treatments />
-        <HomeVisits />
-        <WhyUs />
-        <Steps />
-        <Reviews />
-        <Faq />
-        <Visit />
-      </main>
-      <Footer />
-      <StickyBar />
+      <Hero />
+      <Explorer />
+      <StatsBand />
+      <Journey />
+      <Doctor />
+      <ReviewsMarquee />
+      <CtaBand />
     </>
   );
 }
