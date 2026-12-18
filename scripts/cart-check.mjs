@@ -1,5 +1,6 @@
+import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
-const out = new URL("../docs/screenshots/", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
+const out = fileURLToPath(new URL("../docs/screenshots/", import.meta.url));
 const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 const ctx = await b.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true });
 await ctx.addInitScript(() => { try { localStorage.setItem("mm-intro", "1"); } catch {} });

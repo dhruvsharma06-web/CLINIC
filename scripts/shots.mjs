@@ -1,9 +1,10 @@
+import { fileURLToPath } from "node:url";
 // Usage: node scripts/shots.mjs <baseUrl> <name> [paths...]
 // Full-page + first-viewport screenshots at 375 and 1280 into docs/screenshots/, logs console errors.
 import { chromium } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 const [base, name, ...paths] = process.argv.slice(2);
-const out = new URL("../docs/screenshots/", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
+const out = fileURLToPath(new URL("../docs/screenshots/", import.meta.url));
 mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 for (const [w, h] of [[375, 812], [1280, 800]]) {

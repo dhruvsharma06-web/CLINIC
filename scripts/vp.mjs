@@ -1,7 +1,8 @@
+import { fileURLToPath } from "node:url";
 // Usage: node scripts/vp.mjs <url> <name> <width> <height> <scrollYs or #ids...>
 import { chromium } from "@playwright/test";
 const [url, name, w, h, ...stops] = process.argv.slice(2);
-const out = new URL("../docs/screenshots/", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
+const out = fileURLToPath(new URL("../docs/screenshots/", import.meta.url));
 const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 const ctx = await b.newContext({ viewport: { width: +w, height: +h } });
 if (!process.env.INTRO) await ctx.addInitScript(() => { try { localStorage.setItem("mm-intro", "1"); localStorage.setItem("gym-intro", "1"); sessionStorage.setItem("ds-intro", "1"); } catch {} });
