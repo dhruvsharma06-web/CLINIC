@@ -1,0 +1,27 @@
+{
+  "currency": "₹",
+  "categories": [
+    { "id": "coffee", "label": "Coffee" },
+    { "id": "cold", "label": "Cold drinks" },
+    { "id": "food", "label": "Food" },
+    { "id": "desserts", "label": "Desserts" }
+  ],
+  "items": [
+    { "id": "espresso", "cat": "coffee", "name": "Espresso", "price": 140, "veg": true, "line": "Double shot, dark chocolate notes.", "art": "espresso", "signature": false },
+    { "id": "cappuccino", "cat": "coffee", "name": "Cappuccino", "price": 180, "veg": true, "line": "Thick foam, cocoa dust on top.", "art": "cappuccino", "signature": true },
+    { "id": "latte", "cat": "coffee", "name": "Café latte", "price": 190, "veg": true, "line": "Silky milk, a heart on every cup.", "art": "latte", "signature": false },
+    { "id": "filter-kaapi", "cat": "coffee", "name": "Filter kaapi", "price": 120, "veg": true, "line": "South Indian brew, poured high.", "art": "kaapi", "signature": true },
+    { "id": "mocha", "cat": "coffee", "name": "Mohalla mocha", "price": 220, "veg": true, "line": "Espresso, dark chocolate, whipped cream.", "art": "mocha", "signature": true },
+    { "id": "cold-brew", "cat": "cold", "name": "18-hour cold brew", "price": 210, "veg": true, "line": "Steeped overnight, served on big ice.", "art": "coldbrew", "signature": true },
+    { "id": "iced-latte", "cat": "cold", "name": "Iced latte", "price": 200, "veg": true, "line": "Espresso over cold milk and ice.", "art": "icedlatte", "signature": false },
+    { "id": "frappe", "cat": "cold", "name": "Caramel frappé", "price": 240, "veg": true, "line": "Blended, salted caramel drizzle.", "art": "frappe", "signature": false },
+    { "id": "cutting-shake", "cat": "cold", "name": "Chai cold shake", "price": 190, "veg": true, "line": "Masala chai, shaken with ice cream.", "art": "shake", "signature": false },
+    { "id": "bun-maska", "cat": "food", "name": "Bun maska", "price": 90, "veg": true, "line": "Soft bun, a thick slab of butter.", "art": "bun", "signature": false },
+    { "id": "keema-pav", "cat": "food", "name": "Keema pav", "price": 230, "veg": false, "line": "Spiced mutton mince, buttered pav.", "art": "pav", "signature": false },
+    { "id": "paneer-sandwich", "cat": "food", "name": "Paneer tikka sandwich", "price": 210, "veg": true, "line": "Grilled, mint chutney, sourdough.", "art": "sandwich", "signature": false },
+    { "id": "egg-croissant", "cat": "food", "name": "Egg & cheese croissant", "price": 240, "veg": false, "line": "Butter croissant, soft scrambled egg.", "art": "croissant", "signature": false },
+    { "id": "brownie", "cat": "desserts", "name": "Sea-salt brownie", "price": 150, "veg": true, "line": "Fudgy middle, crackly top.", "art": "brownie", "signature": true },
+    { "id": "tiramisu", "cat": "desserts", "name": "Tiramisu jar", "price": 260, "veg": true, "line": "Espresso-soaked, mascarpone cream.", "art": "tiramisu", "signature": false },
+    { "id": "cheesecake", "cat": "desserts", "name": "Biscoff cheesecake", "price": 280, "veg": true, "line": "Baked, spiced biscuit crumb.", "art": "cheesecake", "signature": true }
+  ]
+}

@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* Mocha Mohalla: one coffee hue in shades + one ultramarine accent (order CTAs only). */
+:root {
+  --bean-50: #fbf3ea;
+  --bean-100: #f4e2cf;
+  --bean-200: #e9c7a6;
+  --bean-300: #d9a476;
+  --bean-400: #c6824e;
+  --bean-500: #a8642f;
+  --bean-600: #874c22;
+  --bean-700: #6a3a1b;
+  --bean-800: #4b2814;
+  --bean-900: #301a0e;
+  --bean-950: #1c0f08;
+  --accent: #3346ff;
+  --accent-deep: #2232d9;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --shadow-block: 0 2px 0 rgba(28, 15, 8, 0.06), 0 22px 48px -24px rgba(28, 15, 8, 0.45);
+}
+
+@theme inline {
+  --color-bean-50: var(--bean-50);
+  --color-bean-100: var(--bean-100);
+  --color-bean-200: var(--bean-200);
+  --color-bean-300: var(--bean-300);
+  --color-bean-400: var(--bean-400);
+  --color-bean-500: var(--bean-500);
+  --color-bean-600: var(--bean-600);
+  --color-bean-700: var(--bean-700);
+  --color-bean-800: var(--bean-800);
+  --color-bean-900: var(--bean-900);
+  --color-bean-950: var(--bean-950);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --font-display: var(--font-shrikhand), "Georgia", serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --shadow-block: var(--shadow-block);
+  --ease-out: var(--ease-out);
+}
+
+html {
+  background: var(--bean-100);
+  color: var(--bean-950);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--bean-500) var(--bean-100);
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+::selection { background: var(--bean-300); color: var(--bean-950); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.skip { position: fixed; left: 16px; top: -100px; z-index: 300; background: var(--bean-950); color: #fff; padding: 12px 18px; border-radius: 999px; font-weight: 600; }
+.skip:focus { top: 12px; }
+
+/* Veg / non-veg marks (Indian food labelling convention). */
+.veg-mark { display: inline-grid; place-items: center; width: 16px; height: 16px; border: 2px solid #1f8a3b; border-radius: 3px; flex: none; }
+.veg-mark::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #1f8a3b; }
+.veg-mark.nonveg { border-color: #a3271b; }
+.veg-mark.nonveg::after { border-radius: 0; width: 0; height: 0; background: none; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 7px solid #a3271b; }
+
+/* Grain overlay for the bold colour blocks. */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; opacity: 0.18; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+/* Steam wisps (pure CSS; paused under reduced motion). */
+@keyframes steam { 0% { transform: translateY(8px) scaleX(1); opacity: 0; } 25% { opacity: .75; } 100% { transform: translateY(-46px) scaleX(1.6); opacity: 0; } }
+.steam path { animation: steam 3.2s var(--ease-out) infinite; transform-box: fill-box; transform-origin: center bottom; }
+.steam path:nth-child(2) { animation-delay: 1.1s; }
+.steam path:nth-child(3) { animation-delay: 2.1s; }
+
+/* Marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Cart bounce */
+@keyframes bump { 0% { transform: scale(1); } 30% { transform: scale(1.18) rotate(-6deg); } 60% { transform: scale(.94) rotate(3deg); } 100% { transform: scale(1); } }
+.bump { animation: bump 520ms var(--ease-out); }
+
+/* Reveal: hidden start only with JS and motion allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal:not(.in) { opacity: 0; transform: translateY(28px) scale(.98); }
+  .js .reveal { transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .marquee-track { animation: none; }
+  .marquee { overflow-x: auto; }
+}
+
+/* Intro: hidden start states only when the intro will actually play (JS on, motion allowed,
+   first visit). A failsafe reveals everything if the script never runs. */
+.skip-intro, .intro-line { display: none; }
+@keyframes intro-failsafe { to { opacity: 1; visibility: visible; } }
+@keyframes intro-failsafe-char { to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.intro-seen) .skip-intro { display: inline-flex; align-items: center; }
+  .js:not(.intro-seen) .intro-line { display: block; opacity: 0; }
+  .js:not(.intro-seen) .intro-hide { opacity: 0; animation: intro-failsafe 0s 8s forwards; }
+  .js:not(.intro-seen) [data-char] { transform: translateY(115%); animation: intro-failsafe-char 0s 8s forwards; }
+  .js:not(.intro-seen):not(.intro-done) .topbar { transform: translateY(-130%); }
+}
+.topbar { transition: transform 700ms var(--ease-out); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }

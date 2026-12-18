@@ -1,0 +1,14 @@
+{
+  "name": "@demos/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./links": "./src/links.ts",
+    "./motion": "./src/motion.ts",
+    "./Reveal": "./src/Reveal.tsx",
+    "./SmoothScroll": "./src/SmoothScroll.tsx",
+    "./PhoneFrame": "./src/PhoneFrame.tsx"
+  },
+  "peerDependencies": { "react": "*", "gsap": "*", "@gsap/react": "*", "lenis": "*" }
+}

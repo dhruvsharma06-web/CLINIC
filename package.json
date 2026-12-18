@@ -1,0 +1,10 @@
+{
+  "name": "web-demos",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build:cafe": "npm run build -w apps/cafe",
+    "build:showcase": "npm run build -w apps/showcase",
+    "build:gym": "npm run build -w apps/gym"
+  }
+}
