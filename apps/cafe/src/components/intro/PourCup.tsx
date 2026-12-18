@@ -28,9 +28,18 @@ export function PourCup({ className = "" }: { className?: string }) {
         <clipPath id="pc-surface">
           <ellipse cx="200" cy="232" rx="104" ry="27" />
         </clipPath>
-        <filter id="pc-blur" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="6" />
-        </filter>
+        <radialGradient id="pc-puff">
+          <stop offset="0" stopColor="#fff" stopOpacity=".9" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="pc-shadow">
+          <stop offset=".4" stopColor="#000" stopOpacity=".45" />
+          <stop offset="1" stopColor="#000" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="pc-cglow">
+          <stop offset="0" stopColor="#ffd29a" stopOpacity=".5" />
+          <stop offset="1" stopColor="#ffd29a" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
       {/* Glow behind the cup */}
@@ -44,7 +53,7 @@ export function PourCup({ className = "" }: { className?: string }) {
       </g>
 
       {/* Saucer */}
-      <ellipse cx="200" cy="376" rx="176" ry="40" fill="#000" opacity=".35" filter="url(#pc-blur)" />
+      <ellipse cx="200" cy="378" rx="190" ry="48" fill="url(#pc-shadow)" />
       <ellipse cx="200" cy="362" rx="168" ry="40" fill="url(#pc-cup)" />
       <ellipse cx="200" cy="358" rx="92" ry="18" fill="none" stroke="#c9a989" strokeWidth="3" opacity=".6" />
 
@@ -63,7 +72,7 @@ export function PourCup({ className = "" }: { className?: string }) {
         <g data-p="liquid">
           <ellipse data-p="espresso" cx="200" cy="232" rx="104" ry="27" fill="url(#pc-crema)" />
           <ellipse data-p="milk" cx="200" cy="232" rx="104" ry="27" fill="#c88a55" />
-          <ellipse data-p="crema-glow" cx="200" cy="230" rx="60" ry="14" fill="#ffd29a" opacity=".35" filter="url(#pc-blur)" />
+          <ellipse data-p="crema-glow" cx="200" cy="230" rx="70" ry="18" fill="url(#pc-cglow)" />
         </g>
         {/* Latte art: a layered heart, drawn top-down then squashed onto the surface */}
         <g data-p="art">
@@ -82,7 +91,7 @@ export function PourCup({ className = "" }: { className?: string }) {
       <rect data-p="stream" x="195" y="40" width="10" height="190" rx="5" fill="url(#pc-stream)" opacity="0" />
 
       {/* Steam: particles the timeline loops; static wisps for everyone else */}
-      <g data-p="steam" fill="#fff" filter="url(#pc-blur)">
+      <g data-p="steam" fill="url(#pc-puff)">
         {[
           [170, 170, 10],
           [200, 160, 14],
@@ -93,7 +102,7 @@ export function PourCup({ className = "" }: { className?: string }) {
           [178, 104, 7],
           [226, 96, 9],
         ].map(([cx, cy, r], i) => (
-          <circle key={i} data-steam cx={cx} cy={cy} r={r} opacity=".16" />
+          <circle key={i} data-steam cx={cx} cy={cy} r={r * 2} opacity=".16" />
         ))}
       </g>
     </svg>

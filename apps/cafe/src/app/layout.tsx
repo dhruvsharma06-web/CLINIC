@@ -6,7 +6,7 @@ import { SmoothScroll } from "@demos/ui/SmoothScroll";
 import { TopBar } from "@/components/ui/TopBar";
 import { Footer } from "@/components/sections/Footer";
 import { StickyBar } from "@/components/ui/StickyBar";
-import { CartDock } from "@/components/cart/CartDock";
+import { CartDockLazy as CartDock } from "@/components/cart/CartDockLazy";
 import { cafeJsonLd } from "@/lib/schema";
 
 const shrikhand = Shrikhand({ weight: "400", subsets: ["latin"], variable: "--font-shrikhand", display: "swap" });
