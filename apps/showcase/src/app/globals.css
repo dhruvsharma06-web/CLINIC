@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@source "../../../../packages/ui/src";
+
+/* One violet tone in shades + one marigold accent (WhatsApp CTAs only). */
+:root {
+  --v-50: #f5f3ff;
+  --v-100: #ece8ff;
+  --v-200: #d9d1ff;
+  --v-300: #b9a9ff;
+  --v-400: #9479f7;
+  --v-500: #7552ea;
+  --v-600: #5f37d0;
+  --v-700: #4c2aa8;
+  --v-800: #37207a;
+  --v-900: #231650;
+  --v-950: #120b2e;
+  --accent: #ffb703;
+  --accent-deep: #f19c00;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --shadow-card: 0 1px 0 rgba(18, 11, 46, 0.05), 0 24px 50px -28px rgba(18, 11, 46, 0.45);
+}
+
+@theme inline {
+  --color-v-50: var(--v-50);
+  --color-v-100: var(--v-100);
+  --color-v-200: var(--v-200);
+  --color-v-300: var(--v-300);
+  --color-v-400: var(--v-400);
+  --color-v-500: var(--v-500);
+  --color-v-600: var(--v-600);
+  --color-v-700: var(--v-700);
+  --color-v-800: var(--v-800);
+  --color-v-900: var(--v-900);
+  --color-v-950: var(--v-950);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --font-display: var(--font-display-face), system-ui, sans-serif;
+  --font-sans: var(--font-text), system-ui, sans-serif;
+  --shadow-card: var(--shadow-card);
+}
+
+html { background: var(--v-50); color: var(--v-950); -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; text-wrap: balance; }
+::selection { background: var(--v-300); color: var(--v-950); }
+:focus-visible { outline: 3px solid var(--v-500); outline-offset: 3px; border-radius: 8px; }
+.skip { position: fixed; left: 16px; top: -100px; z-index: 300; background: var(--v-950); color: #fff; padding: 12px 18px; border-radius: 999px; font-weight: 600; }
+.skip:focus { top: 12px; }
+
+/* Visible flag for values Dhruv still has to fill. */
+.ph { display: inline-block; border-radius: 6px; padding: 0 6px; background: #fff3c4; color: #7a4b00; font-weight: 700; font-size: .85em; outline: 1px dashed #c98a00; }
+
+/* Reveal: hidden start only with JS and motion allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal:not(.in) { opacity: 0; transform: translateY(28px); }
+  .js .reveal { transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+}
+
+/* Intro (portfolio-style counter): shown only when it will play. */
+.intro { display: none; }
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.intro-seen) .intro { display: block; animation: intro-failsafe .3s 6s forwards; }
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .marquee-track { animation: none; }
+  .marquee { overflow-x: auto; }
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }

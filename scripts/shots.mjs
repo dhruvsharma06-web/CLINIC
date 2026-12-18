@@ -8,7 +8,7 @@ mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 for (const [w, h] of [[375, 812], [1280, 800]]) {
   const ctx = await b.newContext({ viewport: { width: w, height: h } });
-  await ctx.addInitScript(() => { try { localStorage.setItem("mm-intro", "1"); } catch {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem("mm-intro", "1"); localStorage.setItem("gym-intro", "1"); sessionStorage.setItem("ds-intro", "1"); } catch {} });
   const p = await ctx.newPage();
   const errs = [];
   p.on("console", (m) => m.type() === "error" && errs.push(m.text()));

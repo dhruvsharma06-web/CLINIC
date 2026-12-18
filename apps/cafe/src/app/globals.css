@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../../../../packages/ui/src";
 
 /* Mocha Mohalla: one coffee hue in shades + one ultramarine accent (order CTAs only). */
 :root {
