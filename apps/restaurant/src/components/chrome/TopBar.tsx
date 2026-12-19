@@ -51,8 +51,8 @@ export function TopBar() {
         </a>
       </div>
       <style>{`
-        .topbar-in { transition: background-color .4s var(--ease-out), box-shadow .4s var(--ease-out), backdrop-filter .4s; }
-        .topbar[data-solid] .topbar-in { background: rgba(23,6,12,.82); box-shadow: 0 0 0 1px rgba(235,198,204,.1), 0 20px 40px -24px rgba(0,0,0,.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .topbar-in { transition: background-color .4s var(--ease-out), box-shadow .4s var(--ease-out); }
+        .topbar[data-solid] .topbar-in { background: rgba(23,6,12,.95); box-shadow: 0 0 0 1px rgba(235,198,204,.1), 0 20px 40px -24px rgba(0,0,0,.8); }
       `}</style>
     </header>
   );

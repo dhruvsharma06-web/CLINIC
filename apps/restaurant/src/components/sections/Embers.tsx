@@ -16,6 +16,19 @@ export function Embers({ className = "", density = 1 }: { className?: string; de
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let w = 0;
     let h = 0;
+    // Pre-rendered glow sprites (4 hue buckets): one drawImage per ember instead of a new gradient every frame.
+    const sprites = [18, 26, 34, 42].map((hue) => {
+      const s = document.createElement("canvas");
+      s.width = s.height = 64;
+      const g = s.getContext("2d")!;
+      const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, `hsla(${hue + 10},100%,78%,1)`);
+      gr.addColorStop(0.35, `hsla(${hue},100%,55%,0.6)`);
+      gr.addColorStop(1, `hsla(${hue - 8},100%,40%,0)`);
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 64, 64);
+      return s;
+    });
     type P = { x: number; y: number; vx: number; vy: number; r: number; life: number; max: number; hue: number; wob: number };
     let ps: P[] = [];
     const count = () => Math.round(Math.min(90, (w * h) / 16000) * density);
@@ -46,6 +59,7 @@ export function Embers({ className = "", density = 1 }: { className?: string; de
     let raf = 0;
     let visible = true;
     const tick = () => {
+      ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";
       for (let i = 0; i < ps.length; i++) {
@@ -60,14 +74,9 @@ export function Embers({ className = "", density = 1 }: { className?: string; de
           continue;
         }
         const a = Math.sin(Math.PI * t) * (0.55 + 0.45 * Math.sin(p.life * 0.2 + p.wob));
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-        g.addColorStop(0, `hsla(${p.hue + 10},100%,78%,${a})`);
-        g.addColorStop(0.35, `hsla(${p.hue},100%,55%,${a * 0.6})`);
-        g.addColorStop(1, `hsla(${p.hue - 8},100%,40%,0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
-        ctx.fill();
+        const rr = p.r * 4;
+        ctx.globalAlpha = a < 0 ? 0 : a;
+        ctx.drawImage(sprites[Math.min(3, Math.floor((p.hue - 18) / 6.5))], p.x - rr, p.y - rr, rr * 2, rr * 2);
       }
       raf = requestAnimationFrame(tick);
     };

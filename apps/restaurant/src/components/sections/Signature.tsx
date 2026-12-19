@@ -29,6 +29,8 @@ export function Signature() {
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         const t = track.current!;
         gsap.set(viewport.current, { overflow: "visible" });
+        gsap.set(bar.current, { scaleX: 0 });
+        const updateBar = gsap.quickSetter(bar.current, "scaleX");
         const distance = () => Math.max(0, t.scrollWidth - window.innerWidth);
         const tween = gsap.to(t, {
           x: () => -distance(),
@@ -40,10 +42,10 @@ export function Signature() {
             end: () => `+=${distance()}`,
             scrub: 0.8,
             invalidateOnRefresh: true,
-            onUpdate: (s) => gsap.set(bar.current, { scaleX: s.progress }),
+            onUpdate: (s) => updateBar(s.progress),
           },
         });
-        gsap.utils.toArray<HTMLElement>("[data-card]").forEach((card, i) => {
+        t.querySelectorAll<HTMLElement>("[data-card]").forEach((card, i) => {
           const img = card.querySelector("img");
           gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tween, start: "left right", end: "right left", scrub: true } });
           const txt = card.querySelectorAll("[data-txt]");

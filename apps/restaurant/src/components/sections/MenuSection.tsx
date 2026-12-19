@@ -52,7 +52,7 @@ export function MenuSection() {
             {table && (
               <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-wine-50 pl-4 pr-1 font-semibold text-wine-950">
                 Ordering for Table {table}
-                <button type="button" onClick={clearTable} className="grid size-9 place-items-center rounded-full hover:bg-wine-950/10" aria-label="Not at a table? Clear table number">
+                <button type="button" onClick={clearTable} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-wine-950/10" aria-label="Not at a table? Clear table number">
                   ×
                 </button>
               </span>
@@ -62,9 +62,21 @@ export function MenuSection() {
         </div>
 
         {/* Sticky tabs + veg filter */}
-        <div className="sticky top-[4.6rem] z-30 -mx-4 mt-10 bg-wine-950/88 px-4 py-3 backdrop-blur-md sm:-mx-8 sm:px-8">
-          <div className="flex items-center gap-3">
-            <nav ref={tabs} className="no-bar relative flex min-w-0 flex-1 gap-1.5 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] lg:pr-0 lg:[mask-image:none]" aria-label="Menu categories">
+        <div className="sticky top-[4.6rem] z-30 -mx-4 mt-10 bg-wine-950/[.97] px-4 py-3 sm:-mx-8 sm:px-8">
+          <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-3">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={vegOnly}
+              onClick={() => setVegOnly((x) => !x)}
+              className="press inline-flex min-h-11 w-fit shrink-0 items-center gap-2.5 self-start rounded-full bg-wine-900 py-1 pl-3 pr-4 font-semibold ring-1 ring-wine-800 lg:order-2"
+            >
+              <span className={`relative h-6 w-10 rounded-full transition-colors duration-200 ${vegOnly ? "bg-[#178a3e]" : "bg-wine-700"}`} aria-hidden>
+                <span className={`absolute left-0 top-1 size-4 rounded-full bg-white transition-transform duration-200 ${vegOnly ? "translate-x-5" : "translate-x-1"}`} />
+              </span>
+              Veg only
+            </button>
+            <nav ref={tabs} className="no-bar relative flex w-full min-w-0 flex-1 gap-1.5 overflow-x-auto pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] lg:order-1 lg:pr-0 lg:[mask-image:none]" aria-label="Menu categories">
               {menu.categories.map((c) => (
                 <a
                   key={c.id}
@@ -77,19 +89,6 @@ export function MenuSection() {
                 </a>
               ))}
             </nav>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={vegOnly}
-              onClick={() => setVegOnly((x) => !x)}
-              className="press inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-full bg-wine-900 py-1 pl-3 pr-4 font-semibold ring-1 ring-wine-800"
-            >
-              <span className={`relative h-6 w-10 rounded-full transition-colors duration-200 ${vegOnly ? "bg-[#178a3e]" : "bg-wine-700"}`} aria-hidden>
-                <span className={`absolute left-0 top-1 size-4 rounded-full bg-white transition-transform duration-200 ${vegOnly ? "translate-x-5" : "translate-x-1"}`} />
-              </span>
-              <span className="hidden sm:inline">Veg only</span>
-              <span className="sm:hidden">Veg</span>
-            </button>
           </div>
         </div>
 

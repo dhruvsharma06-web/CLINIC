@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { restaurant } from "@/content/restaurant";
 import { useNow } from "@/lib/clock";
 import { placeNow, slotsFor } from "@/lib/hours";
@@ -43,6 +43,8 @@ export function Reserve() {
   const [occasion, setOccasion] = useState<string>(R.occasions[0]);
   const [name, setName] = useState("");
   const [note, setNote] = useState("");
+  const strip = useRef<HTMLDivElement>(null);
+  const more = () => strip.current?.scrollBy({ left: strip.current.clientWidth * 0.7, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
   const days = !local
     ? []
@@ -87,7 +89,8 @@ export function Reserve() {
             <div className="card flex flex-col gap-9 p-5 sm:p-8">
               <div>
                 <Label aside={<span className="text-wine-300">Next {R.days} days</span>}>Day</Label>
-                <div className="no-bar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8">
+                <div className="relative">
+                <div ref={strip} className="no-bar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 pr-16 sm:-mx-8 sm:px-8 sm:pr-16 [mask-image:linear-gradient(to_right,#000_calc(100%-4rem),transparent)] lg:[mask-image:none]">
                   {days.length === 0
                     ? Array.from({ length: 7 }, (_, i) => <span key={i} className="h-[4.5rem] w-[4.25rem] shrink-0 rounded-2xl bg-wine-950/50" aria-hidden />)
                     : days.map((x, i) => {
@@ -111,6 +114,12 @@ export function Reserve() {
                           </button>
                         );
                       })}
+                </div>
+                {days.length > 0 && (
+                  <button type="button" onClick={more} aria-label="Show later dates" className="press absolute -right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-wine-50 text-xl text-wine-950 shadow-lg sm:-right-4 lg:hidden">
+                    <span aria-hidden>›</span>
+                  </button>
+                )}
                 </div>
               </div>
 

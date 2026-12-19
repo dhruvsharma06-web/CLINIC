@@ -3,10 +3,12 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { observeScrollActivity } from "@demos/ui/motion";
 import { restaurant } from "@/content/restaurant";
 import { ReserveButton, GhostButton, Arrow } from "@/components/ui/Buttons";
 import { Embers } from "./Embers";
 import { OpenNow } from "./OpenNow";
+import { TitleSequence } from "./TitleSequence";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -19,26 +21,46 @@ export function Hero() {
   // Pick the right cut (portrait on phones), never under reduced motion or Save-Data.
   useEffect(() => {
     const el = video.current;
-    if (!el) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hero = root.current;
+    if (!el || !hero) return;
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const save = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (reduce || save) return;
+    if (save) return;
     const portrait = matchMedia("(max-aspect-ratio: 4/5)").matches;
-    el.src = portrait ? restaurant.hero.videoPortrait : restaurant.hero.video;
     const ready = () => el.classList.add("ready");
-    el.addEventListener("loadeddata", ready, { once: true });
-    el.play().catch(() => {});
-    return () => el.removeEventListener("loadeddata", ready);
-  }, []);
-
-  // Remember the first visit so the letterbox intro plays once (read by the inline script in layout).
-  useEffect(() => {
-    const t = setTimeout(() => {
-      try {
-        localStorage.setItem("rs-intro", "1");
-      } catch {}
-    }, 3600);
-    return () => clearTimeout(t);
+    let visible = false;
+    let scrolling = false;
+    const syncPlayback = () => {
+      el.toggleAttribute("data-scrolling", scrolling);
+      if (visible && motion.matches && !scrolling && !document.hidden) {
+        if (!el.getAttribute("src")) el.src = portrait ? restaurant.hero.videoPortrait : restaurant.hero.video;
+        void el.play().catch(() => {});
+      } else {
+        el.pause();
+      }
+    };
+    // Use the poster while the scroll animation moves the film plane.
+    const stopWatchingScroll = observeScrollActivity((active) => {
+      scrolling = active;
+      syncPlayback();
+    });
+    el.addEventListener("loadeddata", ready);
+    motion.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    });
+    io.observe(hero);
+    return () => {
+      io.disconnect();
+      stopWatchingScroll();
+      document.removeEventListener("visibilitychange", syncPlayback);
+      motion.removeEventListener("change", syncPlayback);
+      el.removeEventListener("loadeddata", ready);
+      el.removeAttribute("data-scrolling");
+      el.pause();
+    };
   }, []);
 
   // Scroll exit: the copy drifts up and dims while the fire pushes in.
@@ -55,13 +77,6 @@ export function Hero() {
     { scope: root },
   );
 
-  const skip = () => {
-    document.documentElement.classList.add("intro-seen");
-    try {
-      localStorage.setItem("rs-intro", "1");
-    } catch {}
-  };
-
   return (
     <section ref={root} id="top" aria-labelledby="hero-h" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-black">
       {/* Media plane: poster is the LCP image; the video fades in over it. */}
@@ -71,27 +86,16 @@ export function Hero() {
             <source media="(max-aspect-ratio: 4/5)" srcSet={restaurant.hero.posterPortrait} />
             <img src={restaurant.hero.poster} alt={restaurant.hero.alt} width={1280} height={720} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover object-[50%_60%]" />
           </picture>
-          <video ref={video} muted playsInline autoPlay loop preload="metadata" poster={restaurant.hero.poster} aria-hidden className="hero-video absolute inset-0 size-full object-cover object-[50%_60%]" />
+          <video ref={video} muted playsInline loop preload="metadata" poster={restaurant.hero.poster} aria-hidden className="hero-video absolute inset-0 size-full object-cover object-[50%_60%]" />
         </div>
       </div>
-      <Embers className="-z-10 mix-blend-screen" />
+      <Embers className="-z-10" />
 
       {/* Grade: vignette + bottom and left scrims keep the type readable. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_60%_40%,transparent_35%,rgba(10,2,5,.75)_100%)]" />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,#17060c_0%,rgba(23,6,12,.86)_24%,rgba(23,6,12,.25)_58%,rgba(23,6,12,.35)_100%)]" />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 hidden bg-[linear-gradient(to_right,rgba(23,6,12,.7),transparent_55%)] md:block" />
-      <div aria-hidden className="intro-veil absolute inset-0 z-20 bg-black" />
-
-      {/* First-visit letterbox + title card (CSS shows these only for JS + motion-OK first visits). */}
-      <div aria-hidden className="lb lb-top" />
-      <div aria-hidden className="lb lb-bot" />
-      <div aria-hidden className="intro-cap pointer-events-none absolute inset-0 z-30 flex-col items-center justify-center gap-3 text-center">
-        <span className="font-display text-[clamp(1.4rem,3vw,2.2rem)] italic text-wine-100">{restaurant.meaning}</span>
-        <span className="text-sm font-medium tracking-[0.3em] text-wine-300">POWAI · MUMBAI · {restaurant.since}</span>
-      </div>
-      <button type="button" onClick={skip} className="intro-skip absolute bottom-[3svh] right-4 z-40 min-h-11 items-center rounded-full px-5 font-semibold text-wine-100 ring-1 ring-wine-50/30 hover:bg-wine-50/10 sm:right-8">
-        Skip intro
-      </button>
+      <TitleSequence />
 
       <div data-copy className="mx-auto mt-auto w-full max-w-[90rem] px-5 pb-32 pt-36 sm:px-10 sm:pb-16 lg:pb-20">
         <p className="fade-in flex flex-wrap items-center gap-x-3 text-[1.05rem] font-medium text-wine-100" style={v(0)}>
