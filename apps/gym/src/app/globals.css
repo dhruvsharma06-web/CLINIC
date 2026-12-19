@@ -70,24 +70,20 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Hero kinetic type: CSS rise (content visible with JS off or reduced motion). */
 .gym-intro { display: none; }
+.gym-intro::backdrop { background: transparent; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .k-in { animation: k-rise 1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms + var(--d, 0ms)); }
-  .js .k-pop { animation: k-pop 1.2s var(--ease-out) both; animation-delay: calc(400ms + var(--d, 0ms)); }
-  .js:not(.intro-seen) { --d: 1500ms; }
-  .js:not(.intro-seen) .gym-intro { display: flex; animation: intro-out .5s var(--ease-out) 1.35s forwards; }
-  .gym-intro .flash { opacity: 0; animation: flash .45s steps(1, end) forwards; animation-delay: calc(var(--i) * 420ms + 80ms); }
+  .js .k-in { animation: k-rise 1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
+  .js .k-pop { animation: k-pop 1.2s var(--ease-out) 400ms both; }
+  .js .gym-intro[open] { display: block; animation: intro-failsafe 9s steps(1, end) forwards; }
 }
 @keyframes k-rise { from { transform: translateY(108%); opacity: 0; } }
 @keyframes k-pop { from { transform: scale(.7) rotate(-90deg); opacity: 0; } }
-@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes intro-out { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes intro-failsafe { from { visibility: visible; } to { visibility: hidden; } }
 
 /* Hero film + grain */
 .hero-vid { opacity: 0; transition: opacity 0.9s var(--ease-out); }
 .hero-vid.on { opacity: 1; }
-.film-grain {
-  pointer-events: none; opacity: 0.12; mix-blend-mode: overlay; background-size: 180px 180px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@keyframes grain-shift { 0% { background-position: 0 0; } 25% { background-position: -40px 30px; } 50% { background-position: 50px -20px; } 75% { background-position: -20px -50px; } 100% { background-position: 0 0; } }
-@media (prefers-reduced-motion: no-preference) { .film-grain { animation: grain-shift 0.8s steps(4) infinite; } }
+.film-grain { pointer-events: none; overflow: hidden; contain: strict; }
+.film-grain::before { content: ""; position: absolute; inset: -64px; background: url(/fx/grain.png) 0 0 / 128px 128px repeat; opacity: var(--grain, .14); }
+@keyframes grain-shift { 0% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(-37px, 23px, 0); } 50% { transform: translate3d(29px, -41px, 0); } 75% { transform: translate3d(-19px, -13px, 0); } 100% { transform: translate3d(0, 0, 0); } }
+@media (prefers-reduced-motion: no-preference) { .film-grain::before { animation: grain-shift .8s steps(4) infinite; will-change: transform; } }

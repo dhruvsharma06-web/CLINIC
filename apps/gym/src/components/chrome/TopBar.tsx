@@ -22,7 +22,7 @@ export function Mark({ className = "size-10" }: { className?: string }) {
 export function TopBar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl bg-em-950/75 py-1.5 pl-2 pr-1.5 ring-1 ring-em-800/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl bg-em-950/[.93] py-1.5 pl-2 pr-1.5 ring-1 ring-em-800/80">
         <a href="#top" className="flex min-h-11 items-center gap-2.5 rounded-xl pl-1 pr-3">
           <Mark />
           <span className="font-display text-2xl font-black uppercase tracking-wide">{gym.name}</span>

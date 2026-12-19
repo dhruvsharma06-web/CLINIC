@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import { trialHref, telHref, extAttrs } from "@/lib/links";
 
 /** The ONLY place the ice accent is used: "Book a free trial on WhatsApp". */
-export function TrialButton({ href = trialHref(), children = "Book a free trial", className = "", size = "lg" }: { href?: string; children?: ReactNode; className?: string; size?: "lg" | "md" }) {
+export function TrialButton({ id, href = trialHref(), children = "Book a free trial", className = "", size = "lg" }: { id?: string; href?: string; children?: ReactNode; className?: string; size?: "lg" | "md" }) {
   return (
     <a
+      id={id}
       href={href}
       {...extAttrs(href)}
       className={`inline-flex items-center justify-center gap-2.5 rounded-full bg-ice font-bold text-[#06151c] shadow-[0_0_0_0_rgba(126,224,255,.5),0_16px_40px_-14px_rgba(126,224,255,.75)] transition-[transform,background-color] duration-200 hover:bg-ice-deep active:scale-[.97] ${

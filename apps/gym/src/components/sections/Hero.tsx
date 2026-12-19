@@ -7,6 +7,7 @@ import { gym } from "@/content/gym";
 import { TrialButton, SampleTag } from "@/components/ui/Buttons";
 import { useReducedMotion } from "@demos/ui/motion";
 import { Sparks } from "./Sparks";
+import { GymIntro } from "./GymIntro";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -15,8 +16,6 @@ const LINES = [
   { t: "your", cls: "outline-text", shift: 12 },
   { t: "strength", cls: "bg-gradient-to-r from-em-200 via-em-400 to-em-600 bg-clip-text text-transparent", shift: -6 },
 ];
-
-const FLASH = ["Lift.", "Sweat.", "Repeat."];
 
 const opens = (hours: string) => {
   const [h, m] = hours.split("-")[0].split(":").map(Number);
@@ -49,16 +48,6 @@ export function Hero() {
     };
   }, [reduced]);
 
-  // Remember the first visit so the flash intro plays once (read by the inline script in layout).
-  useEffect(() => {
-    const t = setTimeout(() => {
-      try {
-        localStorage.setItem("gym-intro", "1");
-      } catch {}
-    }, 1600);
-    return () => clearTimeout(t);
-  }, []);
-
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -75,32 +64,20 @@ export function Hero() {
     { scope: root },
   );
 
-  const skip = () => document.documentElement.classList.add("intro-seen");
-
   return (
     <>
-    {/* First-visit flash intro: CSS only shows it for JS + motion-OK visitors who haven't seen it. */}
-    <div className="gym-intro fixed inset-0 z-[60] items-center justify-center bg-em-950">
-      {FLASH.map((w, i) => (
-        <span key={w} aria-hidden className="flash display absolute text-[clamp(5rem,24vw,16rem)] text-em-400" style={{ "--i": i } as React.CSSProperties}>
-          {w}
-        </span>
-      ))}
-      <button type="button" onClick={skip} className="absolute bottom-8 right-6 min-h-11 rounded-full px-5 font-semibold text-em-200 ring-1 ring-em-700 hover:text-em-50">
-        Skip intro
-      </button>
-    </div>
+    <GymIntro />
 
-    <section ref={root} id="top" aria-labelledby="hero-h" className="relative isolate overflow-hidden pt-28 sm:pt-32">
+    <section ref={root} id="top" aria-labelledby="hero-h" className="relative isolate overflow-hidden pt-24 sm:pt-32">
       {/* Ember glow */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_78%_38%,rgba(240,74,18,.35),transparent_70%),radial-gradient(40%_40%_at_10%_90%,rgba(155,41,11,.35),transparent_70%)]" />
 
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:gap-8 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:items-center">
         <div>
           <p className="k-in flex flex-wrap items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-em-300" style={{ "--i": 0 } as React.CSSProperties}>
             Strength club · {gym.locality} · since {gym.since}
           </p>
-          <h1 id="hero-h" className="mt-5 text-[clamp(4.6rem,19vw,10.5rem)] leading-[0.82]">
+          <h1 id="hero-h" className="mt-3 text-[clamp(4.25rem,18vw,10rem)] leading-[0.82] sm:mt-5 lg:text-[clamp(7.5rem,12vw,10rem)]">
             {LINES.map((l, i) => (
               <span key={l.t} className="block overflow-hidden pb-[0.04em]">
                 <span data-shift={l.shift} className="block will-change-transform">
@@ -111,18 +88,20 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="k-in mt-6 max-w-md text-xl text-em-100" style={{ "--i": 4 } as React.CSSProperties}>
+          <p className="k-in mt-4 max-w-md text-lg text-em-100 sm:mt-6 sm:text-xl" style={{ "--i": 4 } as React.CSSProperties}>
             {gym.tagline} Coaches on the floor, classes all week.
           </p>
-          <div className="k-in mt-8 flex flex-wrap items-center gap-3" style={{ "--i": 5 } as React.CSSProperties}>
-            <TrialButton>Book a free trial on WhatsApp</TrialButton>
-            <a href="#plans" className="inline-flex min-h-14 items-center rounded-full px-7 font-bold uppercase tracking-wider text-em-50 ring-1 ring-em-600 transition-colors hover:bg-em-900">
+          <div className="k-in mt-5 flex flex-wrap items-center gap-3 sm:mt-7" style={{ "--i": 5 } as React.CSSProperties}>
+            <TrialButton id="hero-trial" className="max-sm:px-4">
+              <span>Book a free trial<span className="hidden sm:inline"> on WhatsApp</span></span>
+            </TrialButton>
+            <a href="#plans" className="inline-flex min-h-14 items-center rounded-full px-4 font-bold uppercase tracking-wider text-em-50 ring-1 ring-em-600 transition-colors hover:bg-em-900 sm:px-7">
               See plans
             </a>
           </div>
-          <ul className="k-in mt-8 flex flex-wrap gap-2" style={{ "--i": 6 } as React.CSSProperties}>
-            <li className="rounded-full bg-em-900/80 px-4 py-2 font-semibold text-em-100 ring-1 ring-em-800">1st session free</li>
-            <li className="rounded-full bg-em-900/80 px-4 py-2 font-semibold text-em-100 ring-1 ring-em-800">Opens {opens(gym.hours[1].hours)} weekdays</li>
+          <ul className="k-in mt-4 flex flex-wrap items-center gap-2 text-sm sm:mt-7 sm:text-base" style={{ "--i": 6 } as React.CSSProperties}>
+            <li className="rounded-full bg-em-900/80 px-3 py-1.5 font-semibold text-em-100 ring-1 ring-em-800 sm:px-4 sm:py-2">1st session free</li>
+            <li className="rounded-full bg-em-900/80 px-3 py-1.5 font-semibold text-em-100 ring-1 ring-em-800 sm:px-4 sm:py-2">Opens {opens(gym.hours[1].hours)} weekdays</li>
             {gym.demo && (
               <li>
                 <SampleTag>Demo gym · sample data</SampleTag>
@@ -145,7 +124,7 @@ export function Hero() {
               <span className="text-em-300">Mon</span>
             </p>
           </div>
-          <div data-plate className="k-pop absolute -right-5 -top-7 w-24 sm:-right-10 sm:w-32 lg:top-auto lg:right-auto lg:-bottom-10 lg:-left-16 lg:w-44">
+          <div data-plate className="k-pop absolute -right-5 -top-7 w-24 sm:-right-10 sm:w-32 lg:-top-8 lg:right-auto lg:-left-12 lg:w-40">
             <Plate />
           </div>
         </div>
