@@ -11,7 +11,13 @@ import { PhoneFrame } from "@demos/ui/PhoneFrame";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const PHONES = site.demos.filter((d) => d.shot && (d.id === "clinic" || d.id === "cafe"));
+/** Fan of three real demo screens: left, centre (front), right. */
+const PHONES = (["restaurant", "cafe", "salon"] as const).map((id) => site.demos.find((d) => d.id === id)!).filter((d) => d.shot);
+const FAN = [
+  { wrap: "z-0 w-[33%] max-w-[13rem] -rotate-[9deg] translate-y-10", depth: 18 },
+  { wrap: "z-10 -mx-[5%] w-[40%] max-w-[16rem]", depth: 34 },
+  { wrap: "z-0 w-[33%] max-w-[13rem] rotate-[9deg] translate-y-10", depth: 18 },
+];
 
 /**
  * Intro (from the portfolio): dark screen, a line sweeps and a counter runs to 100,
@@ -55,6 +61,25 @@ export function Hero() {
           ease: "none",
           scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
         });
+
+        // Mouse parallax: each phone drifts by its depth, the light follows the pointer.
+        const movers = q("[data-par]").map((el) => {
+          const d = Number((el as HTMLElement).dataset.par);
+          return { d, x: gsap.quickTo(el, "x", { duration: 0.9, ease: "power3.out" }), y: gsap.quickTo(el, "y", { duration: 0.9, ease: "power3.out" }) };
+        });
+        const glow = q("[data-glow]")[0] as HTMLElement | undefined;
+        const onMove = (e: PointerEvent) => {
+          if (e.pointerType !== "mouse" || !root.current) return;
+          const r = root.current.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          movers.forEach((m) => (m.x(nx * m.d), m.y(ny * m.d * 0.6)));
+          glow?.style.setProperty("--mx", `${(nx + 0.5) * 100}%`);
+          glow?.style.setProperty("--my", `${(ny + 0.5) * 100}%`);
+        };
+        const el = root.current;
+        el?.addEventListener("pointermove", onMove);
+        return () => el?.removeEventListener("pointermove", onMove);
       });
       return () => mm.revert();
     },
@@ -74,8 +99,10 @@ export function Hero() {
         <p className="absolute bottom-8 left-6 font-semibold text-v-300 sm:left-12">{site.owner}</p>
       </div>
 
-      {/* Soft violet light */}
+      {/* Soft violet light, plus a spotlight that follows a mouse */}
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_78%_40%,rgba(117,82,234,.45),transparent_70%),radial-gradient(40%_40%_at_10%_90%,rgba(95,55,208,.35),transparent_70%)]" />
+      <div data-glow aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(500px_circle_at_var(--mx,75%)_var(--my,45%),rgba(185,169,255,.16),transparent_60%)]" />
+      <div aria-hidden className="film-grain absolute inset-0" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
         <div>
@@ -117,13 +144,15 @@ export function Hero() {
           </dl>
         </div>
 
-        <div data-phones className="relative mx-auto flex w-full max-w-md justify-center gap-4 sm:gap-6 lg:max-w-none">
+        <div data-phones className="relative mx-auto flex w-full max-w-xl items-start justify-center lg:max-w-none">
           {PHONES.map((d, i) => (
-            <div key={d.id} data-phone className={`w-[46%] max-w-[15rem] ${i === 0 ? "-rotate-6 translate-y-6" : "rotate-6"}`}>
-              <PhoneFrame label={`${d.type} demo: ${d.name}`}>
-                <Image src={d.shot!} alt="" fill sizes="240px" className="object-cover object-top" priority={i === 0} />
-              </PhoneFrame>
-              <p className="mt-4 text-center text-sm font-semibold text-v-300">{d.type}</p>
+            <div key={d.id} data-phone className={`relative ${FAN[i].wrap}`}>
+              <div data-par={FAN[i].depth}>
+                <PhoneFrame label={`${d.type} demo: ${d.name}`}>
+                  <Image src={d.shot!} alt="" fill sizes="260px" className="object-cover object-top" priority={i === 1} />
+                </PhoneFrame>
+                <p className="mt-4 text-center text-sm font-semibold text-v-300">{d.type}</p>
+              </div>
             </div>
           ))}
         </div>

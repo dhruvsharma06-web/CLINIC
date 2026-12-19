@@ -1,5 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
 import { DemoGallery } from "@/components/sections/DemoGallery";
+import { Reel } from "@/components/sections/Reel";
 import { DesignStyles } from "@/components/sections/DesignStyles";
 import { Packages } from "@/components/sections/Packages";
 import { AddOns } from "@/components/sections/AddOns";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Reel />
       <DemoGallery />
       <DesignStyles />
       <Packages />

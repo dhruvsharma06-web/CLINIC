@@ -28,11 +28,19 @@ export const site = {
   /** Demo gallery. `href: null` = demo not live yet (card shows "Coming soon"). */
   demos: [
     { id: "clinic", type: "Clinic", name: "Movewell Physio Studio", href: "https://clinicdemo-weld.vercel.app", shot: "/demos/clinic.webp", note: "3D body explorer, WhatsApp booking" },
-    { id: "cafe", type: "Café", name: "Mocha Mohalla", href: "[ADD CAFE DEMO URL]", shot: "/demos/cafe.webp", note: "Coffee pour intro, WhatsApp cart, QR menu" },
-    { id: "gym", type: "Gym", name: "Gym demo", href: "[ADD GYM DEMO URL]", shot: "/demos/gym.webp", note: "Plans, trainers, timetable, free trial" },
-    { id: "restaurant", type: "Restaurant", name: "Restaurant demo", href: null, shot: null, note: "Menu, table booking, events" },
-    { id: "salon", type: "Salon", name: "Salon demo", href: null, shot: null, note: "Services, stylists, appointments" },
+    { id: "cafe", type: "Café", name: "Mocha Mohalla", href: "[ADD CAFE DEMO URL]", shot: "/demos/cafe.webp", note: "Cinematic pour intro, WhatsApp cart, QR menu" },
+    { id: "gym", type: "Gym", name: "Forge 83", href: "[ADD GYM DEMO URL]", shot: "/demos/gym.webp", note: "Film hero, plans, coaches, timetable, free trial" },
+    { id: "restaurant", type: "Restaurant", name: "Kesar & Koyla", href: "[ADD RESTAURANT DEMO URL]", shot: "/demos/restaurant.webp", note: "Fire-lit hero, full menu, table booking" },
+    { id: "salon", type: "Salon", name: "Fringe & Fable", href: "[ADD SALON DEMO URL]", shot: "/demos/salon.webp", note: "Services, stylists, appointment builder" },
     { id: "brand", type: "Personal brand", name: "Personal brand demo", href: null, shot: null, note: "Story, work, speaking, contact" },
+  ],
+  /** Desktop first screens for the showreel (1280×800 captures of each demo). */
+  reel: [
+    { id: "cafe", mood: "Warm, slow, cinematic", shot: "/reel/cafe.webp" },
+    { id: "restaurant", mood: "Fire-lit, rich, evening", shot: "/reel/restaurant.webp" },
+    { id: "salon", mood: "Soft, light, luxurious", shot: "/reel/salon.webp" },
+    { id: "gym", mood: "Loud, bold, kinetic", shot: "/reel/gym.webp" },
+    { id: "clinic", mood: "Calm, clear, trusted", shot: "/reel/clinic.webp" },
   ],
   packages: [
     {

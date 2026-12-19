@@ -11,7 +11,7 @@ const display = Inter_Tight({ subsets: ["latin"], weight: ["700", "800", "900"],
 const text = Inter({ subsets: ["latin"], variable: "--font-text", display: "swap" });
 
 const title = `${site.tagline} | ${site.owner}`;
-const description = "Fast, animated websites for clinics, cafés, gyms and local brands. Pick a style, get a free preview in 3 days, go live in 7.";
+const description = "Fast, animated websites for clinics, cafés, restaurants, salons, gyms and local brands. Pick a style, get a free preview in 3 days, go live in 7.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

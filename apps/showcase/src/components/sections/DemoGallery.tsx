@@ -3,16 +3,18 @@ import { site, isPlaceholder } from "@/content/site";
 import { Section } from "@/components/ui/Section";
 import { PhoneFrame } from "@demos/ui/PhoneFrame";
 import { InView } from "./parts/InView";
+import { Tilt } from "./parts/Tilt";
 
 /** One card per business type. The phone screen scrolls through the real demo on hover (or when in view on touch). */
 export function DemoGallery() {
   return (
-    <Section id="demos" title="Demos you can open" lead="Real, working sites for each kind of business. Open one on your phone.">
+    <Section id="demos" title="Demos you can open" lead="Five working sites, five kinds of business. Open one on your phone.">
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {site.demos.map((d) => {
           const live = d.href && !isPlaceholder(d.href);
           return (
             <li key={d.id}>
+              <Tilt className="h-full rounded-[2rem]">
               <InView className="demo-card group flex h-full flex-col rounded-[2rem] bg-white p-5 shadow-card ring-1 ring-v-950/5">
                 <div className="relative grid place-items-center overflow-hidden rounded-[1.5rem] bg-v-100 px-6 pb-0 pt-8">
                   <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-v-200/70 to-transparent" />
@@ -43,6 +45,7 @@ export function DemoGallery() {
                   </div>
                 </div>
               </InView>
+              </Tilt>
             </li>
           );
         })}
