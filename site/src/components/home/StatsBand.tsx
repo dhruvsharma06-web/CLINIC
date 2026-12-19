@@ -73,7 +73,7 @@ export function StatsBand() {
           const d = Number(n.getAttribute("data-dec"));
           const o = { v: 0 };
           n.textContent = (0).toFixed(d);
-          gsap.to(o, { v: to, duration: 1.8, ease: "power3.out", scrollTrigger: st, onUpdate: () => (n.textContent = o.v.toFixed(d)) });
+          gsap.to(o, { v: to, duration: 1.8, ease: "power3.out", scrollTrigger: st, onUpdate: () => (n.textContent = o.v.toFixed(d)), onComplete: () => (n.textContent = to.toFixed(d)) });
         });
         gsap.from(q("[data-draw]"), { strokeDashoffset: 1, duration: 1.6, ease: "power2.out", stagger: 0.15, scrollTrigger: st });
         gsap.from(q("[data-bar]"), { scaleY: 0, duration: 0.8, ease: "back.out(1.6)", stagger: 0.07, scrollTrigger: st });
@@ -87,7 +87,7 @@ export function StatsBand() {
 
   if (!list.length) return null;
   return (
-    <section aria-label="Clinic at a glance" className="px-4 py-10 sm:px-6 sm:py-16">
+    <section aria-label="Clinic at a glance" className="px-4 py-4 sm:px-6 sm:py-6">
       <div
         ref={root}
         className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand-900 to-brand-950 p-6 text-white sm:p-12"
@@ -96,8 +96,8 @@ export function StatsBand() {
           aria-hidden
           className="absolute inset-0 opacity-60 [background-image:linear-gradient(rgb(255_255_255/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.06)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_30%_20%,#000,transparent_75%)]"
         />
-        <Float className="absolute -right-24 -top-28 size-96 rounded-full bg-brand-400/40 blur-3xl" />
-        <Float className="absolute -bottom-32 left-1/4 size-80 rounded-full bg-brand-500/30 blur-3xl" x={-24} y={-16} duration={9} />
+        <Float className="absolute -right-24 -top-28 size-96 rounded-full bg-[radial-gradient(closest-side,var(--color-brand-400),transparent)] opacity-[.40]" />
+        <Float className="absolute -bottom-32 left-1/4 size-80 rounded-full bg-[radial-gradient(closest-side,var(--color-brand-500),transparent)] opacity-[.30]" x={-24} y={-16} duration={9} />
         <ul className="relative grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {list.map((t) => (
             <li key={t.label} data-tile className="rounded-3xl bg-white/[0.06] p-5 ring-1 ring-white/15 backdrop-blur-sm sm:p-7">

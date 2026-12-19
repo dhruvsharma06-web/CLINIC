@@ -66,10 +66,10 @@ export function Hero() {
               { k: "Experience", v: stats.yearsExperience != null ? `${stats.yearsExperience} yrs` : null, s: stats.sinceYear ? `since ${stats.sinceYear}` : "" },
               { k: "Home visits", v: clinic.homeVisits.offered ? `${clinic.homeVisits.areas.length} areas` : "—", s: "Mon – Sat" },
             ].map((x) => (
-              <div key={x.k} className="rounded-2xl border border-line bg-white/60 p-4 backdrop-blur-sm">
-                <dt className="text-sm text-ink-mute">{x.k}</dt>
-                <dd className="mt-1 font-serif text-3xl text-ink sm:text-4xl">{x.v ?? <T v={null} />}</dd>
-                <dd className="text-sm text-ink-mute">{x.s}</dd>
+              <div key={x.k} className="flex h-full min-w-0 flex-col rounded-2xl border border-line bg-white/60 p-3 sm:p-4">
+                <dt className="whitespace-nowrap text-sm text-ink-mute">{x.k}</dt>
+                <dd className="mt-1 whitespace-nowrap font-serif text-2xl text-ink sm:text-4xl">{x.v ?? <T v={null} />}</dd>
+                <dd className="whitespace-nowrap text-sm text-ink-mute">{x.s}</dd>
               </div>
             ))}
           </dl>

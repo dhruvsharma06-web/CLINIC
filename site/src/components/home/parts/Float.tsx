@@ -32,7 +32,9 @@ export function Float({
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.to(ref.current, {
+        const element = ref.current;
+        if (!element) return;
+        const drift = gsap.to(element, {
           x,
           y,
           scale,
@@ -41,7 +43,17 @@ export function Float({
           ease: "sine.inOut",
           repeat: -1,
           yoyo: true,
+          paused: true,
         });
+        if (!("IntersectionObserver" in window)) {
+          drift.play();
+          return;
+        }
+        const observer = new IntersectionObserver(([entry]) => {
+          drift.paused(!entry.isIntersecting);
+        }, { rootMargin: "48px" });
+        observer.observe(element);
+        return () => observer.disconnect();
       });
       return () => mm.revert();
     },

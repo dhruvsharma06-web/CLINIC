@@ -238,18 +238,18 @@ function Rig({ area, reduced, mode }: { area: Area | null; reduced: boolean; mod
   const look = useRef(new THREE.Vector3(...VIEWS.all.look));
   useFrame(({ camera }, dt) => {
     const v = mode === "hero" || area == null ? VIEWS.all : VIEWS[area];
-    const p = new THREE.Vector3(...v.pos);
-    const l = new THREE.Vector3(...v.look);
+    const [px, py, pz] = v.pos;
+    const [lx, ly, lz] = v.look;
     if (reduced) {
-      camera.position.copy(p);
-      look.current.copy(l);
+      camera.position.set(px, py, pz);
+      look.current.set(lx, ly, lz);
     } else {
-      camera.position.x = THREE.MathUtils.damp(camera.position.x, p.x, 2.4, dt);
-      camera.position.y = THREE.MathUtils.damp(camera.position.y, p.y, 2.4, dt);
-      camera.position.z = THREE.MathUtils.damp(camera.position.z, p.z, 2.4, dt);
-      look.current.x = THREE.MathUtils.damp(look.current.x, l.x, 2.4, dt);
-      look.current.y = THREE.MathUtils.damp(look.current.y, l.y, 2.4, dt);
-      look.current.z = THREE.MathUtils.damp(look.current.z, l.z, 2.4, dt);
+      camera.position.x = THREE.MathUtils.damp(camera.position.x, px, 2.4, dt);
+      camera.position.y = THREE.MathUtils.damp(camera.position.y, py, 2.4, dt);
+      camera.position.z = THREE.MathUtils.damp(camera.position.z, pz, 2.4, dt);
+      look.current.x = THREE.MathUtils.damp(look.current.x, lx, 2.4, dt);
+      look.current.y = THREE.MathUtils.damp(look.current.y, ly, 2.4, dt);
+      look.current.z = THREE.MathUtils.damp(look.current.z, lz, 2.4, dt);
     }
     camera.lookAt(look.current);
   });
@@ -261,7 +261,7 @@ export default function MannequinScene(props: Props) {
   return (
     <Canvas
       shadows
-      dpr={[1, 1.75]}
+      dpr={[1, 1.5]}
       frameloop={active ? "always" : "never"}
       camera={{ position: VIEWS.all.pos, fov: 32, near: 0.05, far: 50 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}

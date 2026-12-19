@@ -57,7 +57,7 @@
   --color-line: var(--line);
 
   --font-serif: var(--font-fraunces);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-geist);
 
   --radius-card: 1.75rem;
   --shadow-card: 0 1px 2px rgb(23 32 51 / 0.04), 0 18px 40px -22px rgb(23 32 51 / 0.18);
@@ -145,9 +145,8 @@ h1, h2, h3 {
 
 /* Glass panel */
 .glass {
-  background: rgb(255 255 255 / 0.7);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  /* No backdrop-filter: it re-blurs on every scroll frame; on these soft grounds a denser fill looks the same. */
+  background: rgb(255 255 255 / 0.82);
   border: 1px solid rgb(255 255 255 / 0.8);
 }
 
@@ -226,5 +225,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* Route change transition (app/template.tsx) */
-@keyframes page-enter { from { transform: translateY(14px); } to { transform: none; } }
-.page-enter { animation: page-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .page-enter { animation: page-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+}

@@ -17,7 +17,7 @@ export function Explorer() {
   const info = clinic.areas.find((a) => a.area === area) as AreaInfo;
 
   return (
-    <section id="explore" aria-labelledby="explore-title" className="py-16 sm:py-24">
+    <section id="explore" aria-labelledby="explore-title" className="py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal className="mb-8 max-w-3xl">
           <p className="eyebrow mb-4">Pain finder</p>

@@ -84,7 +84,7 @@ export function Doctor() {
           {!isPlaceholder(doctor.note) && (
             <Reveal delay={0.16}>
               <Card tone="deep" className="relative h-full overflow-hidden">
-                <Float className="absolute -right-16 -top-20 size-64 rounded-full bg-brand-400/30 blur-3xl" />
+                <Float className="absolute -right-16 -top-20 size-64 rounded-full bg-[radial-gradient(closest-side,var(--color-brand-400),transparent)] opacity-[.30]" />
                 <figure className="relative">
                   <span aria-hidden className="font-serif text-7xl leading-none text-brand-300">“</span>
                   <blockquote className="-mt-4 font-serif text-3xl italic leading-tight sm:text-4xl">

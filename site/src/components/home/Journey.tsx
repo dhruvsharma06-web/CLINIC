@@ -96,6 +96,7 @@ export function Journey() {
         </>
       }
       lead="Four simple steps, all on your phone."
+      className="py-12! sm:py-16!"
     >
       <div ref={root} className="group/j">
         {/* Stacked: default, mobile and reduced motion */}
@@ -117,7 +118,7 @@ export function Journey() {
         {/* Pinned scrubbed panel (lg+, motion allowed) */}
         <div
           data-panel
-          className="relative hidden min-h-[36rem] items-center gap-10 overflow-hidden rounded-[2.5rem] bg-white/60 p-10 ring-1 ring-line group-data-[pinned=true]/j:grid lg:grid-cols-2 xl:p-14"
+          className="relative hidden min-h-[30rem] items-center gap-10 overflow-hidden rounded-[2.5rem] bg-white/60 p-10 ring-1 ring-line group-data-[pinned=true]/j:grid lg:grid-cols-2 xl:p-14"
         >
           <div className="flex h-full flex-col justify-between gap-10">
             <div className="grid">
@@ -150,7 +151,7 @@ export function Journey() {
             </div>
           </div>
           <div className="relative grid place-items-center">
-            <div aria-hidden className="absolute size-80 rounded-full bg-brand-300/40 blur-3xl" />
+            <div aria-hidden className="absolute size-80 rounded-full bg-[radial-gradient(closest-side,var(--color-brand-300),transparent)] opacity-[.40]" />
             <Phone />
           </div>
         </div>

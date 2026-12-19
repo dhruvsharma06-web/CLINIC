@@ -17,7 +17,7 @@ export function Logo() {
   return (
     <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2.5" aria-label={`${clinic.name}, home`}>
       <LogoMark className="size-9 shrink-0" />
-      <span className="min-w-0 truncate text-[1.05rem] font-semibold tracking-tight text-ink">{clinic.shortName}</span>
+      <span className="min-w-0 truncate text-[1.05rem] max-[399px]:sr-only font-semibold tracking-tight text-ink">{clinic.shortName}</span>
     </Link>
   );
 }

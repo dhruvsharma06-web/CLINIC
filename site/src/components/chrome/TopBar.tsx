@@ -41,7 +41,11 @@ export function TopBar() {
   }, [open]);
 
   return (
-    <header className="drop-in fixed inset-x-0 top-0 z-40">
+    <header
+      className={`drop-in fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
+        scrolled || open ? "bg-[var(--page)] shadow-[0_1px_0_var(--line)]" : ""
+      }`}
+    >
       <div
         className={`mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 transition-[padding] duration-300 sm:px-6 ${
           scrolled ? "md:py-2.5" : "md:py-4"
@@ -83,7 +87,6 @@ export function TopBar() {
             <Icon name="phone" className="size-5" />
           </a>
           <WhatsAppButton className="max-md:hidden">Book on WhatsApp</WhatsAppButton>
-          <WhatsAppButton className="min-h-11 px-4! md:hidden">Book</WhatsAppButton>
           <button
             ref={toggleRef}
             type="button"

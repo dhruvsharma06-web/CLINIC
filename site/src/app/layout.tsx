@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Fraunces, Geist } from "next/font/google";
 import { clinic, isPlaceholder } from "@/content/clinic";
 import { clinicJsonLd } from "@/lib/schema";
 import { OG_ALT, OG_SIZE } from "@/lib/images";
@@ -16,7 +16,7 @@ const fraunces = Fraunces({
   axes: ["opsz"],
   display: "swap",
 });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
 
 const name = isPlaceholder(clinic.name) ? "Physiotherapy Clinic" : clinic.name;
 const where = isPlaceholder(clinic.locality) ? "" : ` in ${clinic.locality}`;
@@ -48,7 +48,7 @@ export const viewport: Viewport = { themeColor: "#f0f5f2" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const jsonLd = clinicJsonLd();
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${fraunces.variable} ${geist.variable} antialiased`} suppressHydrationWarning>
       <head>
         {/* Marks JS as available before first paint so scroll-reveal hidden states only apply with JS. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

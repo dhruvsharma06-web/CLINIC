@@ -5,13 +5,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { clinic } from "@/content/clinic";
-import { conditionHref, extAttrs } from "@/lib/links";
+import { conditionHref } from "@/lib/links";
+import { GhostLink } from "@/components/ui/Buttons";
+import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-const SPAN: Record<number, string> = { 0: "lg:col-span-2", 5: "lg:col-span-2", 6: "lg:col-span-2", 7: "lg:col-span-2" };
 
 export function ConditionsGrid() {
   const root = useRef<HTMLDivElement>(null);
@@ -82,30 +82,27 @@ export function ConditionsGrid() {
       }
       lead="Tap Book to message us about the one that sounds like you."
     >
-      <div ref={root} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {clinic.treatments.map((t, i) => {
-          const href = conditionHref(t.title);
-          return (
-            <div key={t.id} className={`cond-card tilt ${SPAN[i] ?? ""}`}>
-              <div className="tilt-in glass group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] p-6 shadow-[var(--shadow-card)] will-change-transform sm:p-7">
-                <div aria-hidden className="tilt-glare pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300" />
-                <span className="grid size-16 place-items-center rounded-2xl bg-brand-100 text-brand-700 ring-1 ring-brand-200 transition-colors duration-300 group-hover:bg-brand-700 group-hover:text-white">
-                  <Icon name={t.icon} className="size-8" />
-                </span>
-                <h3 className="mt-6 text-3xl text-ink">{t.title}</h3>
-                <p className="mt-2 text-base text-ink-soft">{t.line}</p>
-                <a
-                  href={href}
-                  {...extAttrs(href)}
-                  className="mt-auto inline-flex min-h-11 items-center gap-1 pt-5 font-semibold text-brand-700 hover:text-brand-900"
-                >
-                  Book <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                  <span className="sr-only"> for {t.title}</span>
-                </a>
-              </div>
-            </div>
-          );
-        })}
+      <div ref={root} className="grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-6">
+        {/* Each card spans two tracks so an incomplete desktop row can stay centered. */}
+        {clinic.treatments.map((t) => (
+          <div
+            key={t.id}
+            className="cond-card tilt lg:col-span-2 lg:[&:nth-child(3n+1):nth-last-child(2)]:col-start-2 lg:[&:nth-child(3n+1):last-child]:col-start-3"
+          >
+            <Card tone="glass" className="tilt-in group relative flex h-full flex-col overflow-hidden will-change-transform">
+              <div aria-hidden className="tilt-glare pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300" />
+              <span className="grid size-16 place-items-center rounded-2xl bg-brand-100 text-brand-700 ring-1 ring-brand-200 transition-colors duration-300 group-hover:bg-brand-700 group-hover:text-white">
+                <Icon name={t.icon} className="size-8" />
+              </span>
+              <h3 className="mt-6 text-3xl text-ink">{t.title}</h3>
+              <p className="mt-2 mb-5 text-base text-ink-soft">{t.line}</p>
+              <GhostLink href={conditionHref(t.title)} external className="relative mt-auto self-start text-base!">
+                Book <span aria-hidden>→</span>
+                <span className="sr-only"> for {t.title}</span>
+              </GhostLink>
+            </Card>
+          </div>
+        ))}
       </div>
     </Section>
   );

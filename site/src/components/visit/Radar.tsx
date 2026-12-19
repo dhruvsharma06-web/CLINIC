@@ -16,7 +16,7 @@ export function Radar({ className = "" }: { className?: string }) {
         }
       `}</style>
       <div className="relative aspect-square w-full">
-        <div className="absolute inset-[18%] rounded-full bg-brand-300/30 blur-3xl" />
+        <div className="absolute inset-[18%] rounded-full bg-[radial-gradient(closest-side,var(--color-brand-300),transparent)] opacity-[.30]" />
         <svg viewBox="0 0 400 400" className="absolute inset-0 size-full">
           <g fill="none" stroke="var(--brand-600)" strokeWidth="1.2">
             {rings.map((i) => (
