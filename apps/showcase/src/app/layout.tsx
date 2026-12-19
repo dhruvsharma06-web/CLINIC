@@ -18,7 +18,7 @@ const text = Geist({ subsets: ["latin"], variable: "--font-text", display: "swap
 const accent = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-accent", display: "swap" });
 
 const title = `${site.tagline} | ${site.owner}`;
-const description = "Fast, animated websites for clinics, cafés, restaurants, salons, gyms and local brands. Pick a style, get a free preview in 3 days, go live in 7.";
+const description = "Fast, animated websites for clinics, cafés, restaurants, salons, gyms and local brands. No money upfront: see your site by day 3, go live in 7.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

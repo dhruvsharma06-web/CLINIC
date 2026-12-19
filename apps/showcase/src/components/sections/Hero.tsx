@@ -114,7 +114,7 @@ export function Hero() {
             </span>
           </h1>
           <p data-sub className="mt-6 max-w-lg text-xl text-v-200 sm:text-2xl">
-            Pick a style. See a free preview in 3 days. Go live in 7.
+            No money upfront. See your site by day 3, go live in 7.
           </p>
           <div data-sub className="mt-8 flex flex-wrap gap-3">
             <SecondaryButton href="#demos" tone="dark">

@@ -105,3 +105,12 @@ html.lenis, html.lenis body { height: auto; }
 .tilt.tilting { transition-duration: .12s; }
 .tilt-glare { background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.55), transparent 45%); opacity: 0; transition: opacity .4s var(--ease-out); mix-blend-mode: soft-light; }
 .tilt.tilting .tilt-glare { opacity: 1; }
+
+/* Glass surfaces. Light glass for light sections, dark glass over dark/film backgrounds.
+   Solid fallbacks keep text readable where backdrop-filter is missing. */
+.glass { background: rgb(255 255 255 / .92); border: 1px solid rgb(255 255 255 / .7); box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), var(--shadow-card); }
+.glass-dark { background: rgb(18 11 46 / .93); border: 1px solid rgb(255 255 255 / .12); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 24px 50px -28px rgb(0 0 0 / .6); }
+@supports (backdrop-filter: blur(1px)) {
+  .glass { background: rgb(255 255 255 / .62); backdrop-filter: blur(18px) saturate(1.5); }
+  .glass-dark { background: rgb(18 11 46 / .55); backdrop-filter: blur(18px) saturate(1.4); }
+}

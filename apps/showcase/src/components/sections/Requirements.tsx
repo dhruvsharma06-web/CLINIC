@@ -31,7 +31,7 @@ const PAGES = ["1", "3", "5", "7+"];
 const FEATURES = ["WhatsApp button", "WhatsApp cart", "QR menu", "Booking", "Payments", "Gallery", "Reviews", "Google Map", "Extra language", "Admin panel"];
 const BUDGETS = ["₹6k–10k", "₹10k–20k", "₹20k+", "Not sure"];
 
-const card = "rounded-[2rem] bg-white p-5 shadow-card sm:p-8";
+const card = "glass rounded-[2rem] p-5 sm:p-8";
 const input = "min-h-12 w-full rounded-2xl border border-v-200 bg-white px-4 text-base text-v-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-v-600";
 const chipLabel =
   "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-v-200 bg-v-50 px-4 text-base font-medium text-v-900 transition-colors peer-checked:border-v-700 peer-checked:bg-v-700 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-v-600 hover:bg-v-100 peer-checked:hover:bg-v-700";
@@ -137,7 +137,8 @@ export function Requirements() {
   );
 
   return (
-    <Section id="requirements" title="Tell me what you need" lead="Answer what you can. Skip the rest. I will fill the gaps.">
+    <Section id="requirements" className="relative isolate" title="Tell me what you need" lead="Answer what you can. Skip the rest. I will fill the gaps.">
+      <div aria-hidden className="pointer-events-none absolute right-8 top-1/4 -z-10 h-72 w-2/3 rounded-full bg-v-400/30 blur-3xl" />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <form onSubmit={submit} noValidate className="grid gap-6">
           <div className={card}>
@@ -258,7 +259,7 @@ export function Requirements() {
             </div>
           </div>
 
-          <div>
+          <div className={card}>
             <button
               type="submit"
               className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-accent px-7 text-[1.05rem] font-semibold text-v-950 shadow-[0_14px_34px_-14px_rgba(241,156,0,.9)] transition-[transform,background-color] duration-200 hover:bg-accent-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-v-950 active:scale-[.97] sm:w-auto"
@@ -280,7 +281,7 @@ export function Requirements() {
         </form>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div role="group" aria-label="Message preview" className="rounded-[2rem] bg-v-950 p-5 text-v-100 shadow-card sm:p-8">
+          <div role="group" aria-label="Message preview" className="glass-dark bg-linear-to-b! from-v-950/75 to-v-900/65 rounded-[2rem] p-5 text-v-100 sm:p-8">
             <p className="text-sm font-semibold uppercase tracking-wide text-v-300">Message preview</p>
             <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-base leading-relaxed">{message}</pre>
           </div>
