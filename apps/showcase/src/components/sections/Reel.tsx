@@ -9,7 +9,7 @@ const HOLD = 5200;
 
 /**
  * Showreel: each demo's real desktop first screen in a browser frame.
- * Slides wipe in from the right with a slow push; tabs show progress and switch on click.
+ * Slides crossfade with a slow push; tabs show progress and switch on click.
  * Auto-advance only while on screen, not hovered, and only when motion is allowed.
  */
 export function Reel() {
@@ -37,8 +37,9 @@ export function Reel() {
   const s = SLIDES[i];
 
   return (
-    <section ref={ref} id="reel" aria-labelledby="reel-h" className="reel relative overflow-hidden bg-v-950 px-4 py-20 text-white sm:px-8 sm:py-28">
+    <section ref={ref} id="reel" aria-labelledby="reel-h" className="reel relative overflow-hidden bg-v-950 px-4 pb-24 pt-28 text-white sm:px-8 sm:pb-28 sm:pt-36">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(117,82,234,.28),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-v-50" />
       <div className="relative mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="reel-h" className="max-w-3xl text-[clamp(2.6rem,7vw,5.5rem)]">

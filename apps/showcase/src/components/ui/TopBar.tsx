@@ -11,7 +11,7 @@ const NAV = [
 export function TopBar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full bg-v-950/80 py-1.5 pl-2 pr-1.5 text-white ring-1 ring-white/10 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full bg-v-950/[.93] py-1.5 pl-2 pr-1.5 text-white ring-1 ring-white/10">
         <a href="#top" className="flex min-h-11 items-center gap-2.5 rounded-full pl-1 pr-3 font-display text-lg font-extrabold tracking-tight">
           <svg viewBox="0 0 40 40" className="size-9" aria-hidden>
             <rect width="40" height="40" rx="12" fill="#2a1d63" />
