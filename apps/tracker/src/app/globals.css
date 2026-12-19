@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@source "../../../../packages/ui/src";
+
+/*
+ * Ledger: a quiet working tool. Neutral `ink` greys carry the whole UI; one `mint` hue marks money
+ * coming in (current-month bar, paid progress, WhatsApp reminders). Danger/warn are status-only.
+ */
+:root {
+  --ink-50: #f7f7f8;
+  --ink-100: #efeff1;
+  --ink-200: #e3e3e7;
+  --ink-300: #cdcdd3;
+  --ink-400: #a1a1aa;
+  --ink-500: #73737d;
+  --ink-600: #5b5b65;
+  --ink-700: #46464e;
+  --ink-800: #2f2f35;
+  --ink-900: #1f1f23;
+  --ink-950: #131316;
+  --mint-50: #edfcf5;
+  --mint-100: #d3f8e6;
+  --mint-200: #aaf0d1;
+  --mint-300: #72e2b5;
+  --mint-400: #39cb94;
+  --mint-500: #15b07a;
+  --mint-600: #0a8f63;
+  --mint-700: #087352;
+  --mint-800: #0a5b43;
+  --mint-900: #0a4b38;
+  --mint-950: #032a1f;
+  --danger: #c0392f;
+  --danger-bg: #fdeeec;
+  --warn: #965a06;
+  --warn-bg: #fdf3e1;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --shadow-pop: 0 1px 2px rgba(19, 19, 22, 0.06), 0 12px 32px -8px rgba(19, 19, 22, 0.18);
+}
+
+@theme inline {
+  --color-ink-50: var(--ink-50);
+  --color-ink-100: var(--ink-100);
+  --color-ink-200: var(--ink-200);
+  --color-ink-300: var(--ink-300);
+  --color-ink-400: var(--ink-400);
+  --color-ink-500: var(--ink-500);
+  --color-ink-600: var(--ink-600);
+  --color-ink-700: var(--ink-700);
+  --color-ink-800: var(--ink-800);
+  --color-ink-900: var(--ink-900);
+  --color-ink-950: var(--ink-950);
+  --color-mint-50: var(--mint-50);
+  --color-mint-100: var(--mint-100);
+  --color-mint-200: var(--mint-200);
+  --color-mint-300: var(--mint-300);
+  --color-mint-400: var(--mint-400);
+  --color-mint-500: var(--mint-500);
+  --color-mint-600: var(--mint-600);
+  --color-mint-700: var(--mint-700);
+  --color-mint-800: var(--mint-800);
+  --color-mint-900: var(--mint-900);
+  --color-mint-950: var(--mint-950);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--ink-50);
+  color: var(--ink-950);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+.tnum { font-variant-numeric: tabular-nums; }
+::selection { background: var(--mint-200); color: var(--ink-950); }
+:focus-visible { outline: 2px solid var(--mint-600); outline-offset: 2px; border-radius: 8px; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 300; background: var(--ink-950); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; }
+.skip:focus { top: 12px; }
+
+@layer components {
+/* Surfaces */
+.card { background: #fff; border: 1px solid var(--ink-200); border-radius: 16px; }
+.card-quiet { background: var(--ink-100); border-radius: 14px; }
+
+/* Buttons: one fill each, 44px tap height, press feedback. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; border-radius: 12px;
+  font-weight: 560; font-size: 15px; white-space: nowrap; cursor: pointer; user-select: none;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-dark { background: var(--ink-950); color: #fff; }
+.btn-light { background: #fff; color: var(--ink-900); border: 1px solid var(--ink-200); }
+.btn-quiet { background: transparent; color: var(--ink-700); }
+.btn-mint { background: var(--mint-700); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-sm { min-height: 36px; padding: 0 12px; border-radius: 10px; font-size: 14px; }
+.btn-icon { width: 44px; padding: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-dark:hover { background: var(--ink-800); }
+  .btn-light:hover { background: var(--ink-50); border-color: var(--ink-300); }
+  .btn-quiet:hover { background: var(--ink-100); color: var(--ink-950); }
+  .btn-mint:hover { background: var(--mint-800); }
+  .btn-danger:hover { background: #a3302a; }
+}
+/* Small buttons still get a 44px hit area on touch screens. */
+@media (pointer: coarse) { .btn-sm { min-height: 44px; } }
+
+/* Form fields */
+.field-label { display: block; font-size: 14px; font-weight: 560; color: var(--ink-800); margin-bottom: 6px; }
+.input {
+  width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px;
+  background: #fff; border: 1px solid var(--ink-300); color: var(--ink-950); font-size: 16px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.input::placeholder { color: var(--ink-400); }
+.input:focus { outline: none; border-color: var(--mint-600); box-shadow: 0 0 0 3px var(--mint-100); }
+.input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-bg); }
+select.input {
+  appearance: none; padding-right: 36px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2373737d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+textarea.input { min-height: 88px; resize: vertical; line-height: 1.45; }
+
+/* Chips used as filters (toggle buttons). */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px;
+  font-size: 14px; font-weight: 520; color: var(--ink-700); background: #fff; border: 1px solid var(--ink-200);
+  white-space: nowrap; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.chip[aria-pressed="true"], .chip[aria-checked="true"] { background: var(--ink-950); border-color: var(--ink-950); color: #fff; }
+@media (pointer: coarse) { .chip { min-height: 44px; } }
+@media (hover: hover) and (pointer: fine) { .chip:not([aria-pressed="true"]):not([aria-checked="true"]):hover { border-color: var(--ink-300); color: var(--ink-950); } }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Entrance: quick and small, once per view, only when motion is welcome. Content stays visible without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rise { animation: rise 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 45ms); }
+  .js .bar-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: bar-grow 700ms var(--ease-out) both; animation-delay: calc(120ms + var(--i, 0) * 35ms); }
+  .js .bar-grow-x { transform-origin: 0 50%; animation: bar-grow-x 700ms var(--ease-out) both; animation-delay: calc(150ms + var(--i, 0) * 50ms); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes bar-grow { from { transform: scaleY(0); } }
+@keyframes bar-grow-x { from { transform: scaleX(0); } }
+
+/* Skeleton shimmer while the local data loads (one frame, usually). */
+.skeleton { background: var(--ink-100); border-radius: 12px; }
+
+/* Kanban drag */
+.drag-ghost { position: fixed; z-index: 200; pointer-events: none; box-shadow: var(--shadow-pop); transform: rotate(1.5deg); }
+[data-dragging="true"] { opacity: 0.35; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-plain { border: 0 !important; box-shadow: none !important; margin: 0 !important; max-width: none !important; padding: 0 !important; }
+  main, main > div { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+}
