@@ -48,7 +48,7 @@
 .ss.ss-v-y2k { background: linear-gradient(160deg, var(--t-300), var(--t-accent) 70%, var(--t-200)); }
 
 /* Traits (card level). Variants and mixes both use these. */
-.ss[data-t~="blur"] .ss-card { background: rgba(255, 255, 255, 0.28); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 20px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); color: #fff; }
+.ss[data-t~="blur"] .ss-card { background: color-mix(in oklab, var(--t-900) 55%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 20px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); color: #fff; }
 .ss[data-t~="blur"] .ss-btn { background: rgba(255, 255, 255, 0.4); color: var(--t-900); border: 1px solid rgba(255, 255, 255, 0.7); }
 .ss[data-t~="blur"] .ss-title, .ss[data-t~="blur"] .ss-stat { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25); }
 
@@ -59,6 +59,7 @@
 
 .ss[data-t~="grid"] .ss-card { padding: 0; max-width: 270px; grid-template-columns: 1.3fr 1fr; gap: 8px; justify-items: stretch; }
 .ss[data-t~="grid"] .ss-title, .ss[data-t~="grid"] .ss-stat, .ss[data-t~="grid"] .ss-btn { background: var(--t-100); border-radius: 16px; padding: 12px; }
+.ss[data-t~="grid"] .ss-title, .ss[data-t~="grid"] .ss-stat { color: var(--t-900); text-shadow: none; }
 .ss[data-t~="grid"] .ss-title { grid-row: span 2; background: var(--t-700); color: #fff; display: flex; align-items: flex-end; }
 .ss[data-t~="grid"] .ss-stat { font-size: 0.9375rem; }
 .ss[data-t~="grid"] .ss-btn { background: var(--t-300); color: var(--t-900); border-radius: 16px; }

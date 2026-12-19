@@ -12,7 +12,7 @@ import { Reveal } from "@demos/ui/Reveal";
 export function MenuSection() {
   const [vegOnly, setVegOnly] = useState(false);
   const [active, setActive] = useState<CategoryId>(menu.categories[0].id);
-  const tabs = useRef<HTMLDivElement>(null);
+  const tabs = useRef<HTMLElement>(null);
   const table = useTable();
 
   // Highlight the category in view.
@@ -64,11 +64,10 @@ export function MenuSection() {
         {/* Sticky tabs + veg filter */}
         <div className="sticky top-[4.6rem] z-30 -mx-4 mt-10 bg-wine-950/88 px-4 py-3 backdrop-blur-md sm:-mx-8 sm:px-8">
           <div className="flex items-center gap-3">
-            <div ref={tabs} className="no-bar relative flex min-w-0 flex-1 gap-1.5 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] lg:pr-0 lg:[mask-image:none]" role="list" aria-label="Menu categories">
+            <nav ref={tabs} className="no-bar relative flex min-w-0 flex-1 gap-1.5 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] lg:pr-0 lg:[mask-image:none]" aria-label="Menu categories">
               {menu.categories.map((c) => (
                 <a
                   key={c.id}
-                  role="listitem"
                   data-tab={c.id}
                   href={`#menu-${c.id}`}
                   aria-current={active === c.id ? "true" : undefined}
@@ -77,7 +76,7 @@ export function MenuSection() {
                   {c.label}
                 </a>
               ))}
-            </div>
+            </nav>
             <button
               type="button"
               role="switch"

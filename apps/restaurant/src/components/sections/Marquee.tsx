@@ -27,14 +27,14 @@ export function Marquee() {
     <div ref={root} aria-hidden className="overflow-hidden py-10 sm:py-14">
       <div data-row="a" className="flex w-max gap-10 whitespace-nowrap font-display text-[clamp(3.5rem,9vw,8rem)] leading-none">
         {WORDS.map((w, i) => (
-          <span key={i} className={i % 2 ? "outline-text italic" : "text-wine-800"}>
+          <span key={i} className={i % 2 ? "outline-text italic" : "text-wine-500"}>
             {w}
           </span>
         ))}
       </div>
       <div data-row="b" className="mt-2 flex w-max gap-10 whitespace-nowrap font-display text-[clamp(3.5rem,9vw,8rem)] leading-none">
         {[...WORDS].reverse().map((w, i) => (
-          <span key={i} className={i % 2 ? "text-wine-800" : "outline-text italic"}>
+          <span key={i} className={i % 2 ? "text-wine-500" : "outline-text italic"}>
             {w}
           </span>
         ))}

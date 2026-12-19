@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer className="overflow-hidden px-4 pb-28 pt-4 sm:px-8 sm:pb-10">
       <div className="mx-auto max-w-[90rem]">
-        <p aria-hidden className="font-display text-[clamp(4rem,15.5vw,15rem)] font-medium leading-[0.85] tracking-[-0.04em] text-wine-800">
+        <p aria-hidden className="font-display text-[clamp(4rem,15.5vw,15rem)] font-medium leading-[0.85] tracking-[-0.04em] outline-text">
           Kesar <span className="italic text-wine-700">&amp;</span> Koyla
         </p>
         <div className="mt-12 grid gap-8 md:grid-cols-3">
