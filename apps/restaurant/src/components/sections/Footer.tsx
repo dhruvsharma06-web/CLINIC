@@ -24,6 +24,11 @@ export function Footer() {
           </address>
           <ul className="flex flex-col">
             <li>
+              <a className={link} href="/menu/">
+                Full menu
+              </a>
+            </li>
+            <li>
               <a className={link} href={telHref()}>
                 {restaurant.contact.phoneDisplay}
               </a>

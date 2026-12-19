@@ -24,7 +24,7 @@ export function OrderOnline() {
                 </span>
               </button>
             ) : (
-              <a href="#menu" className="group flex h-full min-h-56 flex-col justify-between rounded-[1.5rem] bg-wine-50 p-7 text-wine-950 press">
+              <a href="/menu/" className="group flex h-full min-h-56 flex-col justify-between rounded-[1.5rem] bg-wine-50 p-7 text-wine-950 press">
                 <span>
                   <span className="block font-display text-[2.6rem] leading-none">Order direct</span>
                   <span className="mt-3 block text-lg text-wine-700">Build your order from the menu and send it on WhatsApp. No app fees.</span>

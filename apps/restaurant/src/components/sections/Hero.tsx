@@ -118,7 +118,7 @@ export function Hero() {
             </p>
             <div className="fade-in mt-8 flex flex-wrap items-center gap-3" style={v(4)}>
               <ReserveButton />
-              <GhostButton href="#menu">
+              <GhostButton href="/menu/">
                 See the menu <Arrow />
               </GhostButton>
             </div>

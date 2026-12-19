@@ -189,7 +189,7 @@ export function CartDock() {
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 px-7 text-center">
                   <p className="display text-4xl">Nothing here yet</p>
                   <p className="text-lg text-wine-200">Add a dish from the menu to start an order.</p>
-                  <a href="#menu" onClick={() => setOpen(false)} className="press mt-2 inline-flex min-h-12 items-center rounded-full bg-wine-50 px-6 font-semibold text-wine-950">
+                  <a href="/menu/" onClick={() => setOpen(false)} className="press mt-2 inline-flex min-h-12 items-center rounded-full bg-wine-50 px-6 font-semibold text-wine-950">
                     See the menu
                   </a>
                 </div>

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { restaurant } from "@/content/restaurant";
 import { ReserveButton } from "@/components/ui/Buttons";
@@ -28,10 +29,10 @@ export function TopBar() {
   return (
     <header ref={ref} className="topbar fade-in fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6" style={{ "--i": 0 } as React.CSSProperties}>
       <div className="topbar-in mx-auto flex max-w-[90rem] items-center justify-between gap-3 rounded-2xl py-1.5 pl-2 pr-1.5">
-        <a href="#top" className="flex min-h-11 items-center gap-2.5 rounded-xl pl-1 pr-3">
+        <Link href="/#top" className="flex min-h-11 items-center gap-2.5 rounded-xl pl-1 pr-3">
           <Mark />
           <span className="font-display text-[1.65rem] font-medium leading-none tracking-tight">{restaurant.name}</span>
-        </a>
+        </Link>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex gap-1">
             {restaurant.nav.map((n) => (
@@ -46,7 +47,7 @@ export function TopBar() {
         <span className="hidden sm:block">
           <ReserveButton size="md" />
         </span>
-        <a href="#menu" className="inline-flex min-h-11 items-center rounded-xl px-4 font-semibold text-wine-100 sm:hidden">
+        <a href="/menu/" className="inline-flex min-h-11 items-center rounded-xl px-4 font-semibold text-wine-100 sm:hidden">
           Menu
         </a>
       </div>

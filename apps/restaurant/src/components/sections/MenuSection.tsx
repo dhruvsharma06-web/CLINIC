@@ -39,13 +39,13 @@ export function MenuSection() {
   const shown = (cat: CategoryId) => items.filter((i) => i.cat === cat && (!vegOnly || i.veg));
 
   return (
-    <section id="menu" aria-labelledby="menu-h" className="scroll-mt-16 px-4 py-24 sm:px-8 sm:py-32">
+    <section id="menu" aria-labelledby="menu-h" className="scroll-mt-16 px-4 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-40">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
           <div>
-            <h2 id="menu-h" className="text-[clamp(3rem,8vw,6.25rem)]">
+            <h1 id="menu-h" className="text-[clamp(3rem,8vw,6.25rem)]">
               The <span className="italic text-wine-300">menu</span>
-            </h2>
+            </h1>
             <p className="mt-5 max-w-xl text-lg text-wine-200 sm:text-xl">Add dishes as you browse. Your order goes to us on WhatsApp, for delivery, pickup or your table.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">

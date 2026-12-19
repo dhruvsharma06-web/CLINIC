@@ -105,7 +105,7 @@ export function Signature() {
               </li>
             ))}
             <li className="flex w-[70vw] snap-start sm:w-[40vw] lg:w-[26rem]">
-              <a href="#menu" className="card lift group flex w-full flex-col justify-between p-7 sm:p-9">
+              <a href="/menu/" className="card lift group flex w-full flex-col justify-between p-7 sm:p-9">
                 <span className="font-display text-[clamp(2.4rem,4vw,3.6rem)] leading-[0.95]">
                   {items.length - signatures.length} more on <span className="italic text-wine-300">the menu</span>
                 </span>
