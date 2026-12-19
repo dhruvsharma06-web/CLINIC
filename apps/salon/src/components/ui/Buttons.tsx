@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { bookHref, telHref, extAttrs } from "@/lib/links";
 
 /** The ONLY place the plum accent is used: the primary WhatsApp "Book an appointment" CTA. */
@@ -20,12 +21,10 @@ export function BookButton({ href = bookHref(), children = "Book an appointment"
 
 /** Secondary action: ink outline pill. */
 export function GhostLink({ href, children, className = "", external = false }: { href: string; children: ReactNode; className?: string; external?: boolean }) {
+  const cls = `press inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-7 font-semibold text-blush-950 ring-1 ring-blush-950/25 hover:bg-blush-950 hover:text-blush-50 ${className}`;
+  if (href.startsWith("/")) return <Link href={href} className={cls}>{children}</Link>;
   return (
-    <a
-      href={href}
-      {...(external ? extAttrs(href) : {})}
-      className={`press inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-7 font-semibold text-blush-950 ring-1 ring-blush-950/25 hover:bg-blush-950 hover:text-blush-50 ${className}`}
-    >
+    <a href={href} {...(external ? extAttrs(href) : {})} className={cls}>
       {children}
     </a>
   );

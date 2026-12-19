@@ -35,6 +35,7 @@ export function Services() {
   return (
     <Section
       id="services"
+      className="pt-10! sm:pt-12! lg:pt-14!"
       lines={["The menu,", <em key="e">by the chair</em>]}
       lead="Five rooms of craft. Tap a service to add it to your appointment."
       aside={salon.demo ? <SampleTag>Sample prices</SampleTag> : undefined}

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { salon, type Stylist } from "@/content/salon";
 import { booking } from "@/lib/booking";
@@ -40,9 +41,9 @@ function Card({ s, i }: { s: Stylist; i: number }) {
             <div id={`st-${s.id}`} className="st-panel glass absolute inset-x-3 bottom-3 rounded-2xl p-4">
               <p className="text-sm font-medium text-blush-800">Known for</p>
               <p className="mt-0.5 font-display text-[1.45rem] leading-tight">{s.known}</p>
-              <a href="#book" onClick={pick} className="press mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-blush-950 px-5 font-semibold text-blush-50 hover:bg-blush-900">
+              <Link href="/services/#book" onClick={pick} className="press mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-blush-950 px-5 font-semibold text-blush-50 hover:bg-blush-900">
                 Book with {s.name.split(" ")[0]} <Arrow className="size-4" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

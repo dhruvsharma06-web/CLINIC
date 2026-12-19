@@ -1,15 +1,16 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { salon } from "@/content/salon";
 import { BookButton } from "@/components/ui/Buttons";
 
 const NAV = [
-  { href: "#services", label: "Services" },
-  { href: "#book", label: "Book" },
-  { href: "#stylists", label: "Stylists" },
-  { href: "#lookbook", label: "Lookbook" },
-  { href: "#bridal", label: "Bridal" },
-  { href: "#visit", label: "Visit" },
+  { href: "/services/", label: "Services" },
+  { href: "/services/#book", label: "Book" },
+  { href: "/#stylists", label: "Stylists" },
+  { href: "/#lookbook", label: "Lookbook" },
+  { href: "/#bridal", label: "Bridal" },
+  { href: "/#visit", label: "Visit" },
 ];
 
 export function Wordmark({ className = "" }: { className?: string }) {
@@ -48,16 +49,16 @@ export function TopBar() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className={`transition-[background-color,box-shadow] duration-300 ${scrolled || open ? "bar-solid" : ""}`}>
         <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
-          <a href="#top" className="flex min-h-11 items-center text-[1.6rem] leading-none text-blush-950" aria-label={`${salon.name}, back to top`}>
+          <Link href="/" className="flex min-h-11 items-center text-[1.6rem] leading-none text-blush-950" aria-label={`${salon.name}, back to top`}>
             <Wordmark />
-          </a>
+          </Link>
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex gap-1">
               {NAV.map((n) => (
                 <li key={n.href}>
-                  <a href={n.href} className="inline-flex min-h-11 items-center rounded-full px-4 font-medium text-blush-900 transition-colors hover:bg-blush-950/5 hover:text-blush-950">
+                  <Link href={n.href} className="inline-flex min-h-11 items-center rounded-full px-4 font-medium text-blush-900 transition-colors hover:bg-blush-950/5 hover:text-blush-950">
                     {n.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -84,9 +85,9 @@ export function TopBar() {
           <ul className="grid grid-cols-2 gap-2">
             {NAV.map((n) => (
               <li key={n.href}>
-                <a href={n.href} onClick={() => setOpen(false)} className="flex min-h-14 items-center rounded-2xl bg-white/70 px-5 font-display text-2xl text-blush-950">
+                <Link href={n.href} onClick={() => setOpen(false)} className="flex min-h-14 items-center rounded-2xl bg-white/70 px-5 font-display text-2xl text-blush-950">
                   {n.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

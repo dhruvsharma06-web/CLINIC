@@ -19,9 +19,9 @@ export const salon = {
   timeZone: "Asia/Kolkata",
   since: 2018,
   contact: {
-    whatsapp: "919999999999",
-    phone: "+919999999999",
-    phoneDisplay: "+91 99999 99999",
+    whatsapp: "919099990328",
+    phone: "+919099990328",
+    phoneDisplay: "+91 90999 90328",
   },
   bookMessage: "Hi Fringe & Fable! I'd like to book an appointment.",
   bridalMessage: (pkg: string) => `Hi Fringe & Fable! I'm interested in the ${pkg} bridal package. Could you share available dates?`,

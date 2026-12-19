@@ -1,7 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
-import { Services } from "@/components/sections/Services";
-import { Builder } from "@/components/sections/Builder";
+import { ServicesTeaser } from "@/components/sections/ServicesTeaser";
 import { Stylists } from "@/components/sections/Stylists";
 import { Lookbook } from "@/components/sections/Lookbook";
 import { Bridal } from "@/components/sections/Bridal";
@@ -14,8 +13,7 @@ export default function Home() {
     <>
       <Hero />
       <Marquee />
-      <Services />
-      <Builder />
+      <ServicesTeaser />
       <Stylists />
       <Lookbook />
       <Bridal />

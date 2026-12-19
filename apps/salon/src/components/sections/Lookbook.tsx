@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -80,9 +81,9 @@ export function Lookbook() {
                 <br />
                 <em>next.</em>
               </p>
-              <a href="#book" className="press inline-flex min-h-14 w-fit items-center gap-2 rounded-full bg-blush-50 px-7 font-semibold text-blush-950 hover:bg-white">
+              <Link href="/services/#book" className="press inline-flex min-h-14 w-fit items-center gap-2 rounded-full bg-blush-50 px-7 font-semibold text-blush-950 hover:bg-white">
                 Plan your visit <Arrow className="size-4" />
-              </a>
+              </Link>
             </div>
           </li>
         </ul>

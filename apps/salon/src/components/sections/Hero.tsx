@@ -126,7 +126,7 @@ export function Hero() {
           <div data-par="title" className="order-2 lg:order-none lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start">
             <div className="h-fade hidden flex-wrap items-center gap-3 sm:flex lg:mt-9" style={css({ "--i": 2 })}>
               <BookButton />
-              <GhostLink href="#services">See services</GhostLink>
+              <GhostLink href="/services/">See services</GhostLink>
             </div>
             <div className="h-fade flex flex-wrap sm:mt-8 items-center gap-2" style={css({ "--i": 3 })}>
               <Status />
