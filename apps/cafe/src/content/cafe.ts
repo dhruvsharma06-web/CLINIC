@@ -15,9 +15,9 @@ export const cafe = {
   vibe: ["loud", "warm", "neighbourly"],
   contact: {
     /** Demo number from the build brief. Digits only, with country code. */
-    whatsapp: "919999999999",
-    phone: "+919999999999",
-    phoneDisplay: "+91 99999 99999",
+    whatsapp: "919099990328",
+    phone: "+919099990328",
+    phoneDisplay: "+91 90999 90328",
     email: "hello@mochamohalla.example",
   },
   address: {
