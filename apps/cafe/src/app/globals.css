@@ -35,7 +35,7 @@
   --color-bean-950: var(--bean-950);
   --color-accent: var(--accent);
   --color-accent-deep: var(--accent-deep);
-  --font-display: var(--font-shrikhand), "Georgia", serif;
+  --font-display: var(--font-fraunces), "Georgia", serif;
   --font-sans: var(--font-instrument), system-ui, sans-serif;
   --shadow-block: var(--shadow-block);
   --ease-out: var(--ease-out);
@@ -57,11 +57,19 @@ body {
 }
 h1, h2, h3, .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 0.95;
+  font-style: italic;
+  font-weight: 800;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
   text-wrap: balance;
 }
+.wordmark {
+  font-weight: 700;
+  font-variation-settings: "SOFT" 20, "WONK" 0;
+}
+p, li { text-wrap: pretty; }
 ::selection { background: var(--bean-300); color: var(--bean-950); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .skip { position: fixed; left: 16px; top: -100px; z-index: 300; background: var(--bean-950); color: #fff; padding: 12px 18px; border-radius: 999px; font-weight: 600; }
@@ -75,10 +83,7 @@ h1, h2, h3, .display {
 
 /* Grain overlay for the bold colour blocks. */
 .grain { position: relative; isolation: isolate; }
-.grain::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; opacity: 0.18; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-}
+.grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; opacity: .09; background: url(/fx/grain.png) 0 0 / 128px 128px repeat; }
 
 /* Steam wisps (pure CSS; paused under reduced motion). */
 @keyframes steam { 0% { transform: translateY(8px) scaleX(1); opacity: 0; } 25% { opacity: .75; } 100% { transform: translateY(-46px) scaleX(1.6); opacity: 0; } }
@@ -107,36 +112,24 @@ h1, h2, h3, .display {
   .marquee { overflow-x: auto; }
 }
 
-/* Intro: hidden start states only when the intro will actually play (JS on, motion allowed,
-   first visit). A failsafe reveals everything if the script never runs. */
-.skip-intro, .intro-line { display: none; }
-@keyframes intro-failsafe { to { opacity: 1; visibility: visible; } }
-@keyframes intro-failsafe-char { to { transform: none; } }
+/* Hide a stalled title sequence, then let animationend close the modal. */
 @media (prefers-reduced-motion: no-preference) {
-  .js:not(.intro-seen) .skip-intro { display: inline-flex; align-items: center; }
-  .js:not(.intro-seen) .intro-line { display: block; opacity: 0; }
-  .js:not(.intro-seen):not(.intro-done) .intro-hide { opacity: 0; animation: intro-failsafe 0s 8s forwards; }
-  .js:not(.intro-seen):not(.intro-done) [data-char] { transform: translateY(115%); animation: intro-failsafe-char 0s 8s forwards; }
-  .js:not(.intro-seen):not(.intro-done) .topbar { transform: translateY(-130%); }
+  .title-sequence[open] { animation: title-sequence-failsafe 150ms linear 8.8s forwards; }
 }
-.topbar { transition: transform 700ms var(--ease-out); }
+@keyframes title-sequence-failsafe { to { opacity: 0; } }
 
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* Cinematic hero: real footage fades in once frames exist; letterbox bars only on the first visit. */
+/* Cinematic hero: real footage fades in once frames exist. */
 .cine .vid { opacity: 0; transition: opacity 0.9s var(--ease-out); }
 .cine.vid-ready .vid { opacity: 1; }
-.cine-bar { height: 0; }
 .cine-desc { display: none; }
-.film-grain {
-  pointer-events: none; opacity: 0.1; mix-blend-mode: overlay; background-size: 180px 180px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@keyframes grain-shift { 0% { background-position: 0 0; } 20% { background-position: -40px 30px; } 40% { background-position: 50px -20px; } 60% { background-position: -20px -50px; } 80% { background-position: 30px 40px; } 100% { background-position: 0 0; } }
-@keyframes bar-failsafe { to { height: 0; } }
+.film-grain { pointer-events: none; overflow: hidden; contain: strict; }
+.film-grain::before { content: ""; position: absolute; inset: -64px; background: url(/fx/grain.png) 0 0 / 128px 128px repeat; opacity: .128; }
+@keyframes grain-shift { 0% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(-37px, 23px, 0); } 50% { transform: translate3d(29px, -41px, 0); } 75% { transform: translate3d(-19px, -13px, 0); } 100% { transform: translate3d(0, 0, 0); } }
 @keyframes cue-drop { 0% { transform: translateY(-100%); } 70%, 100% { transform: translateY(100%); } }
 .cue-line::after { content: ""; position: absolute; inset: 0; background: var(--bean-100); transform: translateY(-100%); }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
@@ -144,8 +137,6 @@ html.lenis, html.lenis body { height: auto; }
   .js .desc-flow { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .film-grain { animation: grain-shift 0.8s steps(5) infinite; }
+  .film-grain::before { animation: grain-shift .8s steps(4) infinite; will-change: transform; }
   .cue-line::after { animation: cue-drop 2.4s var(--ease-out) infinite; }
-  .js:not(.intro-seen):not(.intro-done) .cine-bar { height: 11vh; animation: bar-failsafe 0s 8s forwards; }
-  .js:not(.intro-seen):not(.intro-done) .intro-frame { opacity: 0; animation: intro-failsafe 0s 8s forwards; }
 }

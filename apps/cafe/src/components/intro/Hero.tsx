@@ -9,23 +9,13 @@ import { cafe } from "@/content/cafe";
 import { directionsHref } from "@/lib/links";
 import { OrderButton } from "@/components/ui/Buttons";
 import { Motes } from "./Motes";
+import { TitleSequence } from "./TitleSequence";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const SEEN = "mm-intro";
-
-/**
- * Cinematic landing (brief Part 3), real footage:
- *  0–0.5s black with letterbox bars · 0.5–2s the latte pour fades in with a slow push-in ·
- *  2–3.4s the name rises letter by letter · 3.4s+ bars open, buttons settle, the pour loops.
- * First visit only (localStorage), with Skip intro. Reduced motion: still frame, everything visible.
- * Desktop scroll (≥1024px, motion allowed): the frame shrinks into a card that slides to the left
- * and the café's description writes itself in on the right.
- */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const skipRef = useRef<HTMLButtonElement>(null);
   const reduced = useReducedMotion();
 
   // Footage: play only when motion is allowed and the hero is on screen; fade in once frames exist.
@@ -54,62 +44,28 @@ export function Hero() {
   useGSAP(
     () => {
       const el = root.current!;
-      const html = document.documentElement;
       const q = gsap.utils.selector(el);
-      const done = () => {
-        html.classList.add("intro-done");
-        try {
-          localStorage.setItem(SEEN, "1");
-        } catch {}
-      };
       const mm = gsap.matchMedia();
 
       mm.add({ motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 1024px)" }, (ctx) => {
         const { motion, wide } = ctx.conditions as { motion: boolean; wide: boolean };
-        if (!motion) {
-          done();
-          return;
-        }
+        if (!motion) return;
 
         // Slow cinematic push-in on the footage.
         gsap.fromTo(q("[data-push]"), { scale: 1.16 }, { scale: 1.04, duration: 9, ease: "power1.out" });
 
-        /* ---------- Intro */
-        const play = !html.classList.contains("intro-seen");
-        const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" }, onComplete: done });
-        tl.set(q("[data-bar]"), { height: "11vh" })
-          .set(q("[data-frame]"), { autoAlpha: 0 })
-          .set(q("[data-char]"), { y: 0, yPercent: 115, filter: "blur(8px)" })
-          .set(q("[data-settle]"), { autoAlpha: 0, y: 26 })
-          .to(q("[data-frame]"), { autoAlpha: 1, duration: 1.5, ease: "power2.inOut" }, 0.5)
-          .to(q("[data-char]"), { yPercent: 0, filter: "blur(0px)", duration: 1.1, stagger: 0.045 }, 2)
-          .to(q("[data-settle]"), { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12 }, 3.1)
-          .to(q("[data-bar]"), { height: 0, duration: 1.2, ease: "power3.inOut" }, 3.2)
-          .add(() => html.classList.add("intro-done"), 3.2)
-          .to(skipRef.current, { autoAlpha: 0, duration: 0.3 }, 3.2);
-
-        if (play) {
-          el.classList.add("intro-playing");
-          tl.play(0);
-        } else {
-          tl.progress(1);
-        }
-        const skip = () => {
-          tl.progress(1);
-          done();
-        };
-        const btn = skipRef.current;
-        btn?.addEventListener("click", skip);
-
         /* ---------- Scroll scene */
         if (wide) {
           el.setAttribute("data-pinned", "true");
+          const description = q("[data-desc-body]");
+          gsap.set(description, { autoAlpha: 0 });
           const st = gsap.timeline({
             defaults: { ease: "none" },
             scrollTrigger: { trigger: el, start: "top top", end: "+=180%", pin: true, scrub: 0.8, invalidateOnRefresh: true },
           });
           st.to(q("[data-copy]"), { autoAlpha: 0, y: -60, duration: 0.35, ease: "power2.in" }, 0)
             .to(q("[data-cue]"), { autoAlpha: 0, duration: 0.15 }, 0)
+            .to(q("[data-grain]"), { autoAlpha: 0, duration: 0.15 }, 0)
             .to(q("[data-scrim]"), { opacity: 0.2, duration: 0.6 }, 0)
             .fromTo(
               q("[data-frame]"),
@@ -121,8 +77,7 @@ export function Hero() {
             .fromTo(q("[data-ring]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.8)
             .from(q("[data-desc-eyebrow]"), { autoAlpha: 0, x: 30, duration: 0.3, ease: "power2.out" }, 0.6)
             .from(q("[data-desc-line]"), { yPercent: 115, duration: 0.45, stagger: 0.09, ease: "power3.out" }, 0.65)
-            .fromTo(q("[data-desc-body]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, 0.85)
-            .fromTo(q("[data-word]"), { opacity: 0.12 }, { opacity: 1, duration: 0.25, stagger: 0.018 }, 0.95)
+            .set(description, { autoAlpha: 1 }, 0.72)
             .from(q("[data-desc-end]"), { autoAlpha: 0, y: 24, duration: 0.3, stagger: 0.08, ease: "power2.out" }, 1.45)
             .to({}, { duration: 0.35 });
         } else {
@@ -138,12 +93,11 @@ export function Hero() {
             },
           );
           gsap.to(q("[data-copy]"), { y: -50, autoAlpha: 0.2, ease: "none", scrollTrigger: { trigger: el, start: "35% top", end: "bottom top", scrub: 0.5 } });
+          gsap.to(q("[data-grain]"), { autoAlpha: 0, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "20% top", scrub: true } });
         }
 
         return () => {
-          btn?.removeEventListener("click", skip);
           el.removeAttribute("data-pinned");
-          el.classList.remove("intro-playing");
         };
       });
       return () => mm.revert();
@@ -151,11 +105,11 @@ export function Hero() {
     { scope: root },
   );
 
-  const words = cafe.name.split(" ");
   const { video: v, poster } = cafe.hero;
 
   return (
     <>
+      <TitleSequence />
       <section
         ref={root}
         id="top"
@@ -163,7 +117,7 @@ export function Hero() {
         className="cine group/h relative h-svh min-h-[36rem] overflow-hidden bg-[#0d0806] text-bean-50"
       >
         {/* Footage frame (clip-path animates on scroll) */}
-        <div data-frame className="intro-frame absolute inset-0 overflow-hidden">
+        <div data-frame className="absolute inset-0 overflow-hidden">
           <div data-media className="absolute inset-0">
             <div data-push className="absolute inset-0">
               <picture>
@@ -181,48 +135,25 @@ export function Hero() {
           <div aria-hidden data-scrim className="absolute inset-0 bg-[linear-gradient(to_top,#0d0806_2%,rgba(13,8,6,.72)_32%,transparent_62%),linear-gradient(90deg,rgba(13,8,6,.62),transparent_55%)]" />
           <div aria-hidden className="absolute -right-[10%] -top-[20%] h-[70%] w-[60%] bg-[radial-gradient(closest-side,rgba(255,170,90,.22),transparent)] mix-blend-screen" />
           <Motes className="absolute inset-0 size-full" />
-          <div aria-hidden className="film-grain absolute inset-0" />
+          <div data-grain aria-hidden className="film-grain absolute inset-0" />
         </div>
 
         {/* Card outline once the frame has slid aside (desktop) */}
         <div aria-hidden data-ring className="pointer-events-none absolute bottom-[11%] left-[5%] top-[11%] hidden w-[45%] rounded-[32px] opacity-0 ring-1 ring-bean-200/25 shadow-[0_60px_120px_-50px_rgba(0,0,0,.95)] group-data-[pinned=true]/h:block" />
 
-        {/* Letterbox bars (first visit only) */}
-        <div aria-hidden data-bar className="cine-bar absolute inset-x-0 top-0 z-20 bg-black" />
-        <div aria-hidden data-bar className="cine-bar absolute inset-x-0 bottom-0 z-20 bg-black" />
-
-        <button
-          ref={skipRef}
-          type="button"
-          className="skip-intro absolute bottom-[13vh] right-4 z-30 min-h-11 rounded-full bg-black/30 px-4 text-sm font-semibold text-bean-100 ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-white/10 sm:right-8"
-        >
-          Skip intro
-        </button>
-
         {/* Name, tagline, buttons */}
         <div data-copy className="absolute inset-x-0 bottom-0 z-10 mx-auto max-w-7xl px-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-8 md:pb-14">
-          <p data-settle className="intro-hide flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.22em] text-bean-200">
+          <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.22em] text-bean-200">
             <span aria-hidden className="h-px w-10 bg-bean-300" />
             {cafe.locality} · since {cafe.since}
           </p>
-          <h1 id="hero-title" className="mt-4 text-[clamp(3.5rem,12.5vw,9.25rem)] leading-[0.9] text-bean-50 drop-shadow-[0_10px_40px_rgba(0,0,0,.45)]">
-            <span className="sr-only">{cafe.name}</span>
-            <span aria-hidden className="block">
-              {words.map((w, wi) => (
-                <span key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.1em] pr-[0.22em] align-bottom">
-                  {Array.from(w).map((ch, i) => (
-                    <span key={i} data-char className="inline-block">
-                      {ch}
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </span>
+          <h1 id="hero-title" className="wordmark mt-4 text-[clamp(3.5rem,12.5vw,9.25rem)] leading-[0.9] text-bean-50 drop-shadow-[0_10px_40px_rgba(0,0,0,.45)]">
+            {cafe.name}
           </h1>
-          <p data-settle className="intro-hide mt-4 max-w-md text-xl text-bean-100/90 sm:text-2xl">
-            {cafe.tagline} Fresh pours, all day.
+          <p className="mt-4 max-w-md text-xl text-bean-100/90 sm:text-2xl">
+            {cafe.tagline}
           </p>
-          <div data-settle className="intro-hide mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <OrderButton />
             <a href="#menu" className="inline-flex min-h-14 items-center rounded-full bg-bean-50 px-7 text-[1.05rem] font-semibold text-bean-950 transition-colors hover:bg-white">
               See menu
@@ -234,7 +165,7 @@ export function Hero() {
         </div>
 
         {/* Scroll cue */}
-        <div data-cue data-settle aria-hidden className="intro-hide absolute bottom-14 right-8 z-10 hidden items-center gap-3 text-sm font-semibold uppercase tracking-[0.22em] text-bean-200 lg:flex">
+        <div data-cue aria-hidden className="absolute bottom-14 right-8 z-10 hidden items-center gap-3 text-sm font-semibold uppercase tracking-[0.22em] text-bean-200 lg:flex">
           Scroll
           <span className="cue-line relative block h-12 w-px overflow-hidden bg-bean-200/25" />
         </div>
@@ -284,15 +215,7 @@ function IntroCopy({ variant }: { variant: "pinned" | "flow" }) {
       </h2>
       <div data-desc-body className="mt-6 space-y-3 text-lg leading-snug text-bean-100 sm:text-xl">
         {t.lines.map((l) => (
-          <p key={l}>
-            {pinned
-              ? l.split(" ").map((w, i) => (
-                  <span key={i} data-word>
-                    {w}{" "}
-                  </span>
-                ))
-              : l}
-          </p>
+            <p key={l}>{l}</p>
         ))}
       </div>
       <ul data-desc-end className="mt-7 flex flex-wrap gap-2">

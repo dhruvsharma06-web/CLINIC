@@ -11,11 +11,11 @@ const NAV = [
 /** Logo · Menu · Order · Visit, with the Order button always visible. Slides down after the intro. */
 export function TopBar() {
   return (
-    <header className="topbar fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full bg-bean-950/85 py-1.5 pl-2 pr-1.5 text-bean-50 shadow-[0_14px_40px_-18px_rgba(0,0,0,.7)] ring-1 ring-white/10 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full bg-bean-950/[.94] py-1.5 pl-2 pr-1.5 text-bean-50 shadow-[0_14px_40px_-18px_rgba(0,0,0,.7)] ring-1 ring-white/10">
         <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2.5 rounded-full pl-1 pr-3">
           <Mark />
-          <span className="display truncate text-xl sm:text-2xl">{cafe.short}</span>
+          <span className="display wordmark truncate text-xl sm:text-2xl">{cafe.short}</span>
         </Link>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-1">

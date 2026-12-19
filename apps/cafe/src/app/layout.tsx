@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Shrikhand, Instrument_Sans } from "next/font/google";
+import { Fraunces, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { cafe } from "@/content/cafe";
 import { SmoothScroll } from "@demos/ui/SmoothScroll";
@@ -9,7 +9,8 @@ import { StickyBar } from "@/components/ui/StickyBar";
 import { CartDockLazy as CartDock } from "@/components/cart/CartDockLazy";
 import { cafeJsonLd } from "@/lib/schema";
 
-const shrikhand = Shrikhand({ weight: "400", subsets: ["latin"], variable: "--font-shrikhand", display: "swap" });
+// Fraunces black italic with the SOFT and WONK axes: warm, crafted and cinematic at display sizes.
+const fraunces = Fraunces({ subsets: ["latin"], style: ["italic", "normal"], axes: ["SOFT", "WONK", "opsz"], variable: "--font-fraunces", display: "swap" });
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 
 const title = `Café in ${cafe.locality} | ${cafe.name}`;
@@ -28,9 +29,9 @@ export const viewport: Viewport = { themeColor: "#1c0f08" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const ld = cafeJsonLd();
   return (
-    <html lang="en-IN" className={`${shrikhand.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${fraunces.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('mm-intro'))d.classList.add('intro-seen')}catch(e){}" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
         <a href="#main" className="skip">Skip to content</a>

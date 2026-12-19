@@ -24,6 +24,17 @@ export function Motes({ className = "" }: { className?: string }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     size();
+    // One pre-rendered glow sprite, drawn with globalAlpha (no per-frame gradients).
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 32;
+    {
+      const g = sprite.getContext("2d")!;
+      const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, "rgba(255,214,160,1)");
+      gr.addColorStop(1, "rgba(255,214,160,0)");
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 32, 32);
+    }
     const N = w < 700 ? 22 : 42;
     const ps = Array.from({ length: N }, () => ({
       x: Math.random() * w,
@@ -38,6 +49,7 @@ export function Motes({ className = "" }: { className?: string }) {
     let raf = 0;
     let on = false;
     const tick = () => {
+      ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, w, h);
       for (const p of ps) {
         p.t += p.s;
@@ -50,13 +62,10 @@ export function Motes({ className = "" }: { className?: string }) {
         // Brighter in the upper-middle light pool, fading toward the edges.
         const light = Math.max(0, 1 - Math.hypot((p.x - w * 0.58) / (w * 0.55), (p.y - h * 0.35) / (h * 0.7)));
         const a = (0.15 + 0.55 * light) * (0.55 + 0.45 * Math.sin(p.t * 2));
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
-        g.addColorStop(0, `rgba(255,214,160,${a})`);
-        g.addColorStop(1, "rgba(255,214,160,0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
-        ctx.fill();
+        const rr = p.r * 3;
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = a < 0 ? 0 : a;
+        ctx.drawImage(sprite, p.x - rr, p.y - rr, rr * 2, rr * 2);
       }
       raf = requestAnimationFrame(tick);
     };
@@ -79,5 +88,5 @@ export function Motes({ className = "" }: { className?: string }) {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden className={`pointer-events-none mix-blend-screen ${className}`} />;
+  return <canvas ref={ref} aria-hidden className={`pointer-events-none ${className}`} />;
 }
