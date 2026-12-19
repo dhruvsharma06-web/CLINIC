@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('sl-intro'))d.classList.add('intro-seen')}catch(e){}" }} />
+        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{if(!localStorage.getItem('sl-intro')&&matchMedia('(prefers-reduced-motion: no-preference)').matches)d.classList.add('sl-wait')}catch(e){}" }} />
         <link rel="preload" as="image" href="/media/hero.webp" fetchPriority="high" />
       </head>
       <body>

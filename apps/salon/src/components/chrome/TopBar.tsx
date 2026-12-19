@@ -46,7 +46,7 @@ export function TopBar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className={`transition-[background-color,box-shadow,backdrop-filter] duration-300 ${scrolled || open ? "glass bg-blush-50/85!" : ""}`}>
+      <div className={`transition-[background-color,box-shadow] duration-300 ${scrolled || open ? "bar-solid" : ""}`}>
         <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
           <a href="#top" className="flex min-h-11 items-center text-[1.6rem] leading-none text-blush-950" aria-label={`${salon.name}, back to top`}>
             <Wordmark />

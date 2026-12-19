@@ -66,6 +66,6 @@ export function WaIcon({ className = "" }: { className?: string }) {
 
 /** "Sample prices" / "Sample review" tags: every invented value on the demo says so. */
 export function SampleTag({ children = "Sample data", className = "", dark = false }: { children?: ReactNode; className?: string; dark?: boolean }) {
-  const tone = dark ? "bg-blush-900 text-blush-100 ring-blush-700" : "bg-blush-100 text-blush-800 ring-blush-300";
+  const tone = dark ? "bg-blush-900 text-blush-100 ring-blush-700" : "bg-blush-100 text-blush-950 ring-blush-400";
   return <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ring-1 ${tone} ${className}`}>{children}</span>;
 }

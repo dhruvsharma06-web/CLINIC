@@ -62,6 +62,9 @@ h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; line-
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 0 0 1px rgba(255, 255, 255, .12);
 }
 
+/* Fixed bars: dense fill, no backdrop blur (keeps scrolling at 60fps). */
+.bar-solid { background: rgba(251, 246, 243, .95); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 0 0 1px rgba(67, 42, 37, .06), 0 18px 40px -28px rgba(67, 42, 37, .45); }
+
 /* Arched window frames (semicircle top for the given aspect ratio). */
 .arch { overflow: hidden; isolation: isolate; border-radius: 50% 50% 1.5rem 1.5rem / var(--arch, 40%) var(--arch, 40%) 1.5rem 1.5rem; }
 .arch-45 { --arch: 40%; }
@@ -69,7 +72,7 @@ h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; line-
 .arch-916 { --arch: 28.125%; }
 
 /* Film grain over the whole page (very light). */
-.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .06; background: url(/fx/grain.png) 0 0 / 128px 128px repeat; }
 
 /* Pressables */
 .press { transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
@@ -106,31 +109,21 @@ h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; line-
 }
 
 /* ---------- Hero ---------- */
-.sl-intro { display: none; }
+.sl-intro::backdrop { background: transparent; }
 @media (prefers-reduced-motion: no-preference) {
   .js .h-in { animation: h-rise 1.1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms + var(--d, 0ms) + 150ms); }
   .js .h-fade { animation: h-fade 1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 110ms + var(--d, 0ms) + 500ms); }
   .js .h-arch { animation: h-arch 1.5s var(--ease-in-out) backwards; animation-delay: calc(var(--d, 0ms) + 100ms); }
   .js .h-arch .sweep::after { animation: sweep 1.8s var(--ease-out) both; animation-delay: calc(var(--d, 0ms) + 1100ms); }
   .js .h-zoom { animation: h-zoom 2.4s var(--ease-out) both; animation-delay: calc(var(--d, 0ms) + 100ms); }
-  .js:not(.intro-seen) { --d: 1250ms; }
-  .js:not(.intro-seen) .sl-intro { display: block; animation: intro-gone 0s linear 2.25s forwards; }
-  .sl-intro .curtain-l { animation: curtain-l 1.05s var(--ease-in-out) 1.15s both; }
-  .sl-intro .curtain-r { animation: curtain-r 1.05s var(--ease-in-out) 1.15s both; }
-  .sl-intro .mono > span { display: inline-block; animation: h-rise 1s var(--ease-out) both; animation-delay: calc(var(--i) * 110ms + 120ms); }
-  .sl-intro .mono-wrap { animation: mono-out .6s var(--ease-out) 1.05s both; }
-  .sl-intro .intro-line { animation: h-fade .8s var(--ease-out) .55s both, mono-out .5s var(--ease-out) 1.05s forwards; }
-  .sl-intro .beam { animation: beam 1.4s var(--ease-out) .35s both; }
+  .sl-wait .h-in, .sl-wait .h-fade, .sl-wait .h-arch, .sl-wait .h-zoom, .sl-wait .h-arch .sweep::after { animation-play-state: paused; }
+  .sl-intro[open] { animation: intro-gone 0s linear 9s forwards; }
 }
 @keyframes h-rise { from { transform: translateY(105%); } }
 @keyframes h-fade { from { opacity: 0; transform: translateY(18px); } }
 @keyframes h-arch { from { clip-path: inset(100% 0 0 0 round 50% 50% 0 0); } to { clip-path: inset(0 0 0 0 round 0); } }
 @keyframes h-zoom { from { transform: scale(1.18); } }
-@keyframes curtain-l { to { transform: translateX(-101%); } }
-@keyframes curtain-r { to { transform: translateX(101%); } }
-@keyframes mono-out { to { opacity: 0; transform: translateY(-14px); filter: blur(6px); } }
 @keyframes intro-gone { to { visibility: hidden; } }
-@keyframes beam { from { transform: translateX(-60vw) skewX(-14deg); opacity: 0; } 30% { opacity: 1; } to { transform: translateX(60vw) skewX(-14deg); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
