@@ -122,11 +122,11 @@ export const clinic = {
   ] as { name: string; price: string; unit: string; points: string[]; featured: boolean }[],
 
   contact: {
-    /** Digits only, with country code, no "+" — used for wa.me. Ignored in demo mode. */
-    whatsapp: "910000000000",
-    /** E.164 for tel: links. Deliberately not a real number in the demo. */
-    phone: "+910000000000",
-    phoneDisplay: "+91 00000 00000",
+    /** Digits only, with country code, no "+" — used for wa.me. Demo routes enquiries to Dhruv. */
+    whatsapp: "919099990328",
+    /** E.164 for tel: links. */
+    phone: "+919099990328",
+    phoneDisplay: "+91 90999 90328",
     email: "hello@movewell.example",
   },
 

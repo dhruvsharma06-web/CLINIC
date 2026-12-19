@@ -12,8 +12,6 @@ const digitsOnly = (s: string) => s.replace(/\D/g, "");
 
 /** wa.me link with a pre-filled message. Falls back to "#book" while the number is a placeholder. */
 export function whatsappHref(message: string = BOOKING_MESSAGE): string {
-  // Demo: open WhatsApp's own chat picker with the message filled in, never a real number.
-  if (clinic.demo) return `https://wa.me/?text=${encodeURIComponent(message)}`;
   const n = clinic.contact.whatsapp;
   if (isPlaceholder(n)) return "#placeholder-whatsapp";
   return `https://wa.me/${digitsOnly(n)}?text=${encodeURIComponent(message)}`;
