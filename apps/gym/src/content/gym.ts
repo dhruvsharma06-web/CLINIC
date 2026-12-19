@@ -52,10 +52,10 @@ export const gym = {
     { id: "pt", name: "Personal training", price: 9999, per: "12 sessions", featured: false, perks: ["One coach, one plan", "Form checks on video", "Weekly diet review"] },
   ],
   trainers: [
-    { id: "aarav", name: "Aarav M.", role: "Head coach", focus: ["Strength", "Powerlifting"], years: 9, initials: "AM" },
-    { id: "zoya", name: "Zoya K.", role: "Conditioning", focus: ["HIIT", "Fat loss"], years: 6, initials: "ZK" },
-    { id: "rohan", name: "Rohan P.", role: "Mobility", focus: ["Mobility", "Rehab-safe training"], years: 7, initials: "RP" },
-    { id: "meera", name: "Meera S.", role: "Group classes", focus: ["Zumba", "Yoga flow"], years: 5, initials: "MS" },
+    { id: "aarav", name: "Aarav M.", role: "Head coach", focus: ["Strength", "Powerlifting"], years: 9, initials: "AM", photo: "/media/coach-1.webp" },
+    { id: "zoya", name: "Zoya K.", role: "Conditioning", focus: ["HIIT", "Fat loss"], years: 6, initials: "ZK", photo: "/media/coach-2.webp" },
+    { id: "rohan", name: "Rohan P.", role: "Mobility", focus: ["Mobility", "Rehab-safe training"], years: 7, initials: "RP", photo: "/media/coach-3.webp" },
+    { id: "meera", name: "Meera S.", role: "Group classes", focus: ["Zumba", "Yoga flow"], years: 5, initials: "MS", photo: "/media/coach-4.webp" },
   ],
   classes: [
     { id: "strength", name: "Strength 101", kind: "strength" },
@@ -82,6 +82,15 @@ export const gym = {
     { id: "t3", label: "Member C · 10 weeks", metric: "5 km run (min)", series: [38, 36.5, 35, 33.2, 32, 30.8] },
   ],
   facilities: ["Power racks ×6", "Turf lane", "Cardio deck", "Boxing corner", "Showers + lockers", "Parking for bikes"],
+  /** Photos for the first four facilities (demo: Mixkit stock stills, see public/media/CREDITS.md). */
+  facilityPhotos: [
+    { src: "/media/fac-racks.webp", w: 1200, h: 676, alt: "An athlete pressing a barbell overhead in a dark training hall" },
+    { src: "/media/fac-turf.webp", w: 900, h: 506, alt: "A woman holding a kettlebell on the open training floor" },
+    { src: "/media/fac-cardio.webp", w: 900, h: 506, alt: "A man skipping rope under the gym lights" },
+    { src: "/media/fac-boxing.webp", w: 1200, h: 676, alt: "A boxer by the ring in front of tall windows" },
+  ],
+  /** Hero film: a battle-rope set, graded to the ember palette. */
+  hero: { video: "/media/hero.mp4", poster: "/media/hero.webp", alt: "An athlete driving battle ropes in a dark gym" },
   social: { instagram: "https://www.instagram.com/", instagramHandle: "@forge83.demo", google: "https://www.google.com/maps" },
   site: { url: "https://forge83-demo.pages.dev", credit: "Website by Dhruv Sharma" },
 } as const;

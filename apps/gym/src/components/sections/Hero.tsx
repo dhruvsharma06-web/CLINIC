@@ -5,6 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { gym } from "@/content/gym";
 import { TrialButton, SampleTag } from "@/components/ui/Buttons";
+import { useReducedMotion } from "@demos/ui/motion";
+import { Sparks } from "./Sparks";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -23,6 +25,29 @@ const opens = (hours: string) => {
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
+  const film = useRef<HTMLVideoElement>(null);
+  const reduced = useReducedMotion();
+  const first = gym.timetable.Mon[0];
+  const firstClass = gym.classes.find((c) => c.id === first[1])?.name ?? "";
+
+  // Film: plays only with motion allowed and while on screen; fades in once frames exist.
+  useEffect(() => {
+    const v = film.current;
+    if (!v) return;
+    if (reduced) {
+      v.pause();
+      return;
+    }
+    const ready = () => v.classList.add("on");
+    if (v.readyState >= 2) ready();
+    else v.addEventListener("loadeddata", ready, { once: true });
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
+    io.observe(v);
+    return () => {
+      v.removeEventListener("loadeddata", ready);
+      io.disconnect();
+    };
+  }, [reduced]);
 
   // Remember the first visit so the flash intro plays once (read by the inline script in layout).
   useEffect(() => {
@@ -106,8 +131,21 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="relative mx-auto w-[min(78vw,30rem)] lg:mx-0 lg:justify-self-end">
-          <div data-plate className="k-pop">
+        <div className="relative mx-auto mb-6 w-[min(80vw,25rem)] lg:mx-0 lg:mb-0 lg:justify-self-end">
+          <div className="k-pop relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-em-900 shadow-[0_50px_120px_-40px_rgba(240,74,18,.65)] ring-1 ring-em-700/70">
+            <img src={gym.hero.poster} width={720} height={900} alt={gym.hero.alt} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
+            <video ref={film} muted loop playsInline preload="metadata" aria-hidden tabIndex={-1} className="hero-vid absolute inset-0 size-full object-cover">
+              <source src={gym.hero.video} type="video/mp4" />
+            </video>
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-em-950/85 via-em-950/10 to-em-950/30" />
+            <Sparks className="absolute inset-0 size-full" />
+            <div aria-hidden className="film-grain absolute inset-0" />
+            <p className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-em-100">
+              <span>{first[0]} · {firstClass}</span>
+              <span className="text-em-300">Mon</span>
+            </p>
+          </div>
+          <div data-plate className="k-pop absolute -right-5 -top-7 w-24 sm:-right-10 sm:w-32 lg:top-auto lg:right-auto lg:-bottom-10 lg:-left-16 lg:w-44">
             <Plate />
           </div>
         </div>
