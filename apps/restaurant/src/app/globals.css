@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@source "../../../../packages/ui/src";
+
+/* Kesar & Koyla: dark luxe. One claret hue ("wine") in 11 shades + ONE brass accent
+   used only on the primary WhatsApp "Reserve a table" CTA. */
+:root {
+  --w-50: #fbf3f4;
+  --w-100: #f5e3e6;
+  --w-200: #ebc6cc;
+  --w-300: #dc9ea8;
+  --w-400: #c76f7e;
+  --w-500: #a94a5c;
+  --w-600: #8c3346;
+  --w-700: #712638;
+  --w-800: #4f1a28;
+  --w-900: #2e0f18;
+  --w-950: #17060c;
+  --brass: #e0a63a;
+  --brass-deep: #c98d22;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@theme inline {
+  --color-wine-50: var(--w-50);
+  --color-wine-100: var(--w-100);
+  --color-wine-200: var(--w-200);
+  --color-wine-300: var(--w-300);
+  --color-wine-400: var(--w-400);
+  --color-wine-500: var(--w-500);
+  --color-wine-600: var(--w-600);
+  --color-wine-700: var(--w-700);
+  --color-wine-800: var(--w-800);
+  --color-wine-900: var(--w-900);
+  --color-wine-950: var(--w-950);
+  --color-brass: var(--brass);
+  --color-brass-deep: var(--brass-deep);
+  --font-display: var(--font-cormorant), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+@layer base {
+html { background: var(--w-950); color: var(--w-50); -webkit-text-size-adjust: 100%; color-scheme: dark; }
+body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 500; line-height: 0.95; letter-spacing: -0.02em; text-wrap: balance; }
+::selection { background: var(--w-600); color: #fff; }
+:focus-visible { outline: 2px solid var(--w-200); outline-offset: 3px; border-radius: 8px; }
+.skip { position: fixed; left: 16px; top: -100px; z-index: 300; background: var(--w-50); color: var(--w-950); padding: 12px 18px; border-radius: 999px; font-weight: 700; }
+.skip:focus { top: 12px; }
+.tnum { font-variant-numeric: lining-nums tabular-nums; }
+}
+
+/* Film grain over the whole page: static SVG noise, never animated. */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@layer components {
+/* Card: a tone step up from the ground, warm top light, soft edge. */
+.card { background: linear-gradient(180deg, rgba(220,158,168,.075), rgba(220,158,168,.03)); border: 1px solid rgba(235,198,204,.1); border-radius: 1.5rem; }
+.card-solid { background: var(--w-900); border-radius: 1.5rem; }
+}
+
+/* Hover lifts only for real pointers. */
+@media (hover: hover) and (pointer: fine) {
+  .lift { transition: transform .35s var(--ease-out), border-color .35s; }
+  .lift:hover { transform: translateY(-4px); border-color: rgba(235,198,204,.22); }
+  .zoom img { transition: transform 1.2s var(--ease-out); }
+  .zoom:hover img { transform: scale(1.04); }
+}
+.press { transition: transform 160ms var(--ease-out), background-color 200ms, color 200ms; }
+.press:active { transform: scale(.97); }
+
+/* Scroll reveal (Reveal from @demos/ui). Hidden only with JS + motion allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal:not(.in) { opacity: 0; transform: translateY(28px); }
+  .js .reveal { transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+}
+
+/* ---------- Hero: masked line rise + first-visit letterbox intro ---------- */
+.hero-video { opacity: 0; transition: opacity .8s var(--ease-out); }
+.hero-video.ready { opacity: 1; }
+.lb { display: none; }
+.intro-cap { display: none; }
+.intro-skip { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .rise { animation: rise 1.1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 110ms + var(--d, 150ms)); }
+  .js .fade-in { animation: fade-in 1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 110ms + var(--d, 150ms)); }
+  .js .hero-media { animation: settle 2.4s var(--ease-out) both; }
+
+  /* First visit only: letterbox bars, a title card, then the bars open and the copy rises. */
+  .js:not(.intro-seen) { --d: 2700ms; }
+  .js:not(.intro-seen) .lb { display: block; position: absolute; left: 0; right: 0; height: 13svh; background: #000; z-index: 30; animation: lb-open 1.1s var(--ease-in-out) 2.45s forwards; }
+  .js:not(.intro-seen) .lb-top { top: 0; transform-origin: top; }
+  .js:not(.intro-seen) .lb-bot { bottom: 0; transform-origin: bottom; }
+  .js:not(.intro-seen) .intro-veil { animation: veil 2.6s var(--ease-out) both; }
+  .js:not(.intro-seen) .intro-cap { display: flex; animation: cap 2.5s var(--ease-out) .35s both; }
+  .js:not(.intro-seen) .intro-skip { display: inline-flex; animation: gone .3s linear 3.2s forwards; }
+  .js:not(.intro-seen) .hero-media { animation: settle-long 4.2s var(--ease-out) both; }
+}
+.intro-veil { pointer-events: none; opacity: 0; }
+@keyframes gone { to { opacity: 0; visibility: hidden; } }
+@keyframes rise { from { transform: translateY(108%); } }
+@keyframes fade-in { from { opacity: 0; transform: translateY(14px); visibility: hidden; } }
+@keyframes settle { from { transform: scale(1.08); } }
+@keyframes settle-long { from { transform: scale(1.16); } }
+@keyframes lb-open { to { transform: scaleY(0); visibility: hidden; } }
+@keyframes veil { 0%, 18% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cap { 0% { opacity: 0; filter: blur(8px); transform: translateY(8px); } 25%, 70% { opacity: 1; filter: blur(0); transform: none; } 100% { opacity: 0; filter: blur(6px); visibility: hidden; } }
+
+/* Scroll cue */
+@media (prefers-reduced-motion: no-preference) {
+  .cue-dot { animation: cue 2.2s var(--ease-in-out) infinite; }
+}
+@keyframes cue { 0% { transform: translateY(-10px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(22px); opacity: 0; } }
+
+/* Live "open now" dot */
+.live-dot { box-shadow: 0 0 0 0 rgba(251,243,244,.5); }
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot { animation: ping 2.4s var(--ease-out) 3; }
+}
+@keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(251,243,244,0); } 100% { box-shadow: 0 0 0 0 rgba(251,243,244,0); } }
+
+/* Cart bubble bounce */
+@keyframes bump { 30% { transform: scale(1.25); } 60% { transform: scale(.94); } }
+@media (prefers-reduced-motion: no-preference) {
+  .bump { animation: bump .45s var(--ease-out); }
+}
+
+/* Outline display text */
+.outline-text { color: transparent; -webkit-text-stroke: 1px var(--w-400); }
+
+/* Hide scrollbars on swipe rows, keep them scrollable. */
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }

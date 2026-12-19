@@ -1,0 +1,40 @@
+{
+  "currency": "₹",
+  "categories": [
+    { "id": "starters", "label": "Starters" },
+    { "id": "tandoor", "label": "Tandoor" },
+    { "id": "curries", "label": "Curries" },
+    { "id": "breads", "label": "Breads & Rice" },
+    { "id": "sweet", "label": "Desserts & Drinks" }
+  ],
+  "items": [
+    { "id": "dahi-kebab", "cat": "starters", "name": "Dahi ke kebab", "price": 395, "veg": true, "spice": 1, "line": "Hung-curd patties, crisp outside, cool inside.", "chefPick": false },
+    { "id": "amritsari-fish", "cat": "starters", "name": "Amritsari fish fry", "price": 545, "veg": false, "spice": 2, "line": "Basa in ajwain batter, lime and chaat masala.", "chefPick": false },
+    { "id": "galouti", "cat": "starters", "name": "Galouti on ulta tawa paratha", "price": 625, "veg": false, "spice": 1, "line": "Melt-soft lamb, rose petal and cardamom.", "chefPick": true },
+    { "id": "bhutta-seekh", "cat": "starters", "name": "Bhutta seekh", "price": 375, "veg": true, "spice": 1, "line": "Charred corn, green chilli, white butter.", "chefPick": false },
+    { "id": "chilli-prawns", "cat": "starters", "name": "Chilli-garlic prawns", "price": 695, "veg": false, "spice": 3, "line": "Tossed on the tawa with burnt garlic.", "chefPick": false },
+
+    { "id": "kesar-tikka", "cat": "tandoor", "name": "Kesar murgh tikka", "price": 545, "veg": false, "spice": 1, "line": "Saffron, hung curd, a full day in the marinade.", "chefPick": true, "signature": { "img": "/media/dish-tikka.webp", "alt": "Saffron-orange chicken tikka skewers charring on the grill" } },
+    { "id": "koyla-boti", "cat": "tandoor", "name": "Koyla boti kebab", "price": 695, "veg": false, "spice": 2, "line": "Lamb shoulder, smoked twice over charcoal.", "chefPick": false, "signature": { "img": "/media/dish-boti.webp", "alt": "Lamb boti kebabs on skewers with smoke rising off the grill" } },
+    { "id": "tandoori-subz", "cat": "tandoor", "name": "Tandoori subz", "price": 445, "veg": true, "spice": 1, "line": "Peppers and onions blistered in open flame.", "chefPick": false, "signature": { "img": "/media/dish-subz.webp", "alt": "Halved red and yellow peppers charring over tall flames" } },
+    { "id": "paneer-achari", "cat": "tandoor", "name": "Paneer tikka achari", "price": 475, "veg": true, "spice": 2, "line": "Pickling spices, mustard oil, smoky edges.", "chefPick": false },
+    { "id": "tandoori-jhinga", "cat": "tandoor", "name": "Tandoori jhinga", "price": 895, "veg": false, "spice": 2, "line": "Tiger prawns, carom and kasundi.", "chefPick": false },
+
+    { "id": "gosht-kofta", "cat": "curries", "name": "Gosht kofta curry", "price": 645, "veg": false, "spice": 2, "line": "Lamb koftas simmered in tomato and onion.", "chefPick": false, "signature": { "img": "/media/dish-kofta.webp", "alt": "Lamb koftas in a deep red tomato gravy in a black pan" } },
+    { "id": "butter-chicken", "cat": "curries", "name": "Butter chicken, Koyla style", "price": 595, "veg": false, "spice": 1, "line": "Smoked tikka folded into tomato butter.", "chefPick": true },
+    { "id": "dal-koyla", "cat": "curries", "name": "Dal Koyla", "price": 425, "veg": true, "spice": 1, "line": "Black dal, slow overnight on the embers.", "chefPick": true },
+    { "id": "kadhai-subz", "cat": "curries", "name": "Kadhai subz", "price": 445, "veg": true, "spice": 2, "line": "Seasonal vegetables flashed over high flame.", "chefPick": false, "signature": { "img": "/media/dish-kadhai.webp", "alt": "Vegetables tossed in a pan over leaping flames" } },
+    { "id": "laal-maas", "cat": "curries", "name": "Laal maas", "price": 725, "veg": false, "spice": 3, "line": "Rajasthani lamb with Mathania chilli.", "chefPick": false },
+    { "id": "paneer-makhani", "cat": "curries", "name": "Paneer makhani", "price": 495, "veg": true, "spice": 1, "line": "Soft paneer in a silky tomato gravy.", "chefPick": false },
+
+    { "id": "butter-naan", "cat": "breads", "name": "Butter naan", "price": 95, "veg": true, "spice": 0, "line": "Slapped on the tandoor wall, brushed with butter.", "chefPick": false },
+    { "id": "garlic-naan", "cat": "breads", "name": "Garlic-coriander naan", "price": 115, "veg": true, "spice": 0, "line": "Roasted garlic, fresh coriander.", "chefPick": false },
+    { "id": "lachha-paratha", "cat": "breads", "name": "Lachha paratha", "price": 105, "veg": true, "spice": 0, "line": "Flaky layers, a little ghee.", "chefPick": false },
+    { "id": "kesar-biryani", "cat": "breads", "name": "Kesar murgh biryani", "price": 645, "veg": false, "spice": 2, "line": "Dum-sealed saffron rice, slow-cooked chicken.", "chefPick": false },
+
+    { "id": "kesar-phirni", "cat": "sweet", "name": "Kesar phirni", "price": 245, "veg": true, "spice": 0, "line": "Ground rice, saffron, set in clay.", "chefPick": false },
+    { "id": "gulab-jamun", "cat": "sweet", "name": "Gulab jamun with rabdi", "price": 265, "veg": true, "spice": 0, "line": "Warm, syrupy, with cold thickened milk.", "chefPick": false },
+    { "id": "smoked-jaljeera", "cat": "sweet", "name": "Smoked jaljeera", "price": 165, "veg": true, "spice": 1, "line": "Cumin, mint and a wisp of charcoal.", "chefPick": false },
+    { "id": "kesar-thandai", "cat": "sweet", "name": "Kesar thandai", "price": 225, "veg": true, "spice": 0, "line": "Chilled milk, saffron, rose and nuts.", "chefPick": false }
+  ]
+}
