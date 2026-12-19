@@ -1,8 +1,7 @@
 import { Hero } from "@/components/sections/Hero";
 import { Stats } from "@/components/sections/Stats";
-import { Plans } from "@/components/sections/Plans";
+import { PlansTeaser } from "@/components/sections/PlansTeaser";
 import { Trainers } from "@/components/sections/Trainers";
-import { Timetable } from "@/components/sections/Timetable";
 import { Results } from "@/components/sections/Results";
 import { Facilities } from "@/components/sections/Facilities";
 import { FreeTrial } from "@/components/sections/FreeTrial";
@@ -13,9 +12,8 @@ export default function Home() {
     <>
       <Hero />
       <Stats />
-      <Plans />
+      <PlansTeaser />
       <Trainers />
-      <Timetable />
       <Results />
       <Facilities />
       <FreeTrial />

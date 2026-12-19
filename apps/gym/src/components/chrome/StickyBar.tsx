@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { TrialButton, CallLink } from "@/components/ui/Buttons";
 
 /** Mobile sticky bottom bar: Call + Free trial on WhatsApp. */
 export function StickyBar() {
+  const pathname = usePathname();
   const [pastHeroTrial, setPastHeroTrial] = useState(false);
 
   useEffect(() => {
@@ -21,7 +23,7 @@ export function StickyBar() {
     }, { rootMargin: "-68px 0px 0px" });
     observer.observe(trial);
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   if (!pastHeroTrial) return null;
 

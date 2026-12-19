@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { gym } from "@/content/gym";
 import { trialHref, telHref, extAttrs } from "@/lib/links";
 
@@ -14,6 +15,7 @@ export function Footer() {
           {gym.address.line}<br />{gym.address.locality}, {gym.address.city} {gym.address.pin}
         </address>
         <ul className="flex flex-col">
+          <li><Link className={link} href="/plans/">Plans &amp; timetable</Link></li>
           <li><a className={link} href={telHref()}>{gym.contact.phoneDisplay}</a></li>
           <li><a className={link} href={trialHref()} {...extAttrs(trialHref())}>WhatsApp us</a></li>
           <li><a className={link} href={gym.social.instagram} target="_blank" rel="noopener noreferrer">Instagram {gym.social.instagramHandle}</a></li>

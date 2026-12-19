@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -95,9 +96,9 @@ export function Hero() {
             <TrialButton id="hero-trial" className="max-sm:px-4">
               <span>Book a free trial<span className="hidden sm:inline"> on WhatsApp</span></span>
             </TrialButton>
-            <a href="#plans" className="inline-flex min-h-14 items-center rounded-full px-4 font-bold uppercase tracking-wider text-em-50 ring-1 ring-em-600 transition-colors hover:bg-em-900 sm:px-7">
+            <Link href="/plans/" className="inline-flex min-h-14 items-center rounded-full px-4 font-bold uppercase tracking-wider text-em-50 ring-1 ring-em-600 transition-colors hover:bg-em-900 sm:px-7">
               See plans
-            </a>
+            </Link>
           </div>
           <ul className="k-in mt-4 flex flex-wrap items-center gap-2 text-sm sm:mt-7 sm:text-base" style={{ "--i": 6 } as React.CSSProperties}>
             <li className="rounded-full bg-em-900/80 px-3 py-1.5 font-semibold text-em-100 ring-1 ring-em-800 sm:px-4 sm:py-2">1st session free</li>

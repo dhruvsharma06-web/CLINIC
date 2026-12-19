@@ -13,9 +13,9 @@ export const gym = {
   timeZone: "Asia/Kolkata",
   since: 2019,
   contact: {
-    whatsapp: "919999999999",
-    phone: "+919999999999",
-    phoneDisplay: "+91 99999 99999",
+    whatsapp: "919099990328",
+    phone: "+919099990328",
+    phoneDisplay: "+91 90999 90328",
     email: "train@forge83.example",
   },
   trialMessage: "Hi Forge 83! I'd like to book a free trial session.",
