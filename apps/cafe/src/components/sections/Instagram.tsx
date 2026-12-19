@@ -1,15 +1,13 @@
 import { cafe } from "@/content/cafe";
 import { extAttrs } from "@/lib/links";
-import { Scene, type SceneKind } from "./parts/Scene";
-
-const kinds: SceneKind[] = ["latte", "pastry", "beans", "lights", "window", "counter"];
+const posts = Object.values(cafe.photos);
 
 export function Instagram() {
   const row = (suffix: string) =>
-    kinds.map((k) => (
-      <li key={k + suffix} className="mr-3 size-40 shrink-0 overflow-hidden rounded-[1.75rem] shadow-block sm:size-48">
+    posts.map((p) => (
+      <li key={p.src + suffix} className="mr-3 size-40 shrink-0 overflow-hidden rounded-[1.75rem] shadow-block sm:size-48">
         <a href={cafe.social.instagram} {...extAttrs(cafe.social.instagram)} tabIndex={suffix ? -1 : undefined} aria-hidden={suffix ? true : undefined} className="block size-full">
-          <Scene kind={k} label={`Sample post: ${k} illustration`} />
+          <img src={p.src} width={p.w} height={p.h} alt={suffix ? "" : `Sample post: ${p.alt}`} loading="lazy" decoding="async" className="size-full object-cover" />
         </a>
       </li>
     ));

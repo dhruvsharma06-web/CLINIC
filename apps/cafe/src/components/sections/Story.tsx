@@ -1,6 +1,5 @@
 import { Reveal } from "@demos/ui/Reveal";
 import { cafe } from "@/content/cafe";
-import { Scene } from "./parts/Scene";
 
 const ico = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
@@ -28,7 +27,15 @@ export function Story() {
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center">
         <Reveal className="relative">
           <div className="aspect-[4/3] -rotate-2 overflow-hidden rounded-[1.75rem] bg-bean-300 shadow-block ring-4 ring-bean-950">
-            <Scene kind="portrait" label={`Illustration of ${cafe.owner} behind the counter`} />
+            <img
+              src={cafe.photos.barista.src}
+              width={cafe.photos.barista.w}
+              height={cafe.photos.barista.h}
+              alt={cafe.photos.barista.alt}
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover"
+            />
           </div>
           <div className="absolute -bottom-6 right-3 rotate-3 rounded-[1.75rem] bg-bean-950 px-6 py-4 text-bean-50 shadow-block">
             <p className="text-base">Open since</p>

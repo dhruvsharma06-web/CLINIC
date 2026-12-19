@@ -69,9 +69,31 @@ export const cafe = {
     swiggy: "https://www.swiggy.com/",
   },
   hero: {
-    /** Drop a graded clip at public/video/pour.mp4 (+ .webm) and set this to "/video/pour". */
-    video: null as string | null,
-    poster: null as string | null,
+    /**
+     * Cinematic hero footage. Demo: free Mixkit stock (see public/media/CREDITS.md).
+     * For a real client, shoot their own pour and replace these files.
+     */
+    video: { wide: "/media/pour.mp4", tall: "/media/pour-m.mp4" },
+    poster: { wide: "/media/pour-poster.webp", tall: "/media/pour-poster-m.webp" },
+  },
+  /** Shown beside the cup when it slides to the side on scroll. */
+  intro: {
+    eyebrow: "The café",
+    title: ["A small café", "with a big table", "for the whole street."],
+    lines: [
+      "Beans roasted in small batches every week. Milk steamed to order, art poured by hand.",
+      "38 seats, plugs at most tables, and the same faces behind the counter every morning.",
+    ],
+  },
+  /** Photos (demo: Mixkit stock stills). Alt text describes what is in the frame. */
+  photos: {
+    counter: { src: "/media/counter.webp", w: 1000, h: 938, alt: "A guest reading at the coffee counter under pendant lamps" },
+    regulars: { src: "/media/regulars.webp", w: 1000, h: 562, alt: "Two friends laughing at the café bar" },
+    latte: { src: "/media/latte.webp", w: 1000, h: 562, alt: "A hand holding a latte with rosetta art" },
+    beans: { src: "/media/beans.webp", w: 1000, h: 562, alt: "Close-up of dark roasted coffee beans" },
+    terrace: { src: "/media/terrace.webp", w: 1000, h: 562, alt: "Outdoor tables lit up in the evening" },
+    breakfast: { src: "/media/breakfast.webp", w: 1400, h: 788, alt: "Croissant, jam, honey and orange juice on a wooden table" },
+    barista: { src: "/media/barista.webp", w: 1200, h: 676, alt: "A barista steaming milk at the espresso machine" },
   },
   site: { url: "https://mocha-mohalla-demo.pages.dev", credit: "Website by Dhruv Sharma" },
 } as const;

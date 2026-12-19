@@ -115,8 +115,8 @@ h1, h2, h3, .display {
 @media (prefers-reduced-motion: no-preference) {
   .js:not(.intro-seen) .skip-intro { display: inline-flex; align-items: center; }
   .js:not(.intro-seen) .intro-line { display: block; opacity: 0; }
-  .js:not(.intro-seen) .intro-hide { opacity: 0; animation: intro-failsafe 0s 8s forwards; }
-  .js:not(.intro-seen) [data-char] { transform: translateY(115%); animation: intro-failsafe-char 0s 8s forwards; }
+  .js:not(.intro-seen):not(.intro-done) .intro-hide { opacity: 0; animation: intro-failsafe 0s 8s forwards; }
+  .js:not(.intro-seen):not(.intro-done) [data-char] { transform: translateY(115%); animation: intro-failsafe-char 0s 8s forwards; }
   .js:not(.intro-seen):not(.intro-done) .topbar { transform: translateY(-130%); }
 }
 .topbar { transition: transform 700ms var(--ease-out); }
@@ -125,3 +125,27 @@ h1, h2, h3, .display {
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* Cinematic hero: real footage fades in once frames exist; letterbox bars only on the first visit. */
+.cine .vid { opacity: 0; transition: opacity 0.9s var(--ease-out); }
+.cine.vid-ready .vid { opacity: 1; }
+.cine-bar { height: 0; }
+.cine-desc { display: none; }
+.film-grain {
+  pointer-events: none; opacity: 0.1; mix-blend-mode: overlay; background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes grain-shift { 0% { background-position: 0 0; } 20% { background-position: -40px 30px; } 40% { background-position: 50px -20px; } 60% { background-position: -20px -50px; } 80% { background-position: 30px 40px; } 100% { background-position: 0 0; } }
+@keyframes bar-failsafe { to { height: 0; } }
+@keyframes cue-drop { 0% { transform: translateY(-100%); } 70%, 100% { transform: translateY(100%); } }
+.cue-line::after { content: ""; position: absolute; inset: 0; background: var(--bean-100); transform: translateY(-100%); }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .js .cine-desc { display: flex; }
+  .js .desc-flow { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film-grain { animation: grain-shift 0.8s steps(5) infinite; }
+  .cue-line::after { animation: cue-drop 2.4s var(--ease-out) infinite; }
+  .js:not(.intro-seen):not(.intro-done) .cine-bar { height: 11vh; animation: bar-failsafe 0s 8s forwards; }
+  .js:not(.intro-seen):not(.intro-done) .intro-frame { opacity: 0; animation: intro-failsafe 0s 8s forwards; }
+}

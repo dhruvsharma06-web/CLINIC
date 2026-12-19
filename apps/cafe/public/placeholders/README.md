@@ -1,13 +1,8 @@
-# Photo slots (illustrations are shown until real photos arrive)
+# Photo and video slots for a real client
 
-Send these as WebP, about 1600px wide.
+The demo uses Mixkit stock footage and stills (see `public/media/CREDITS.md`). For a real café, replace them with the client's own, keeping the same file names in `public/media/`, and update sizes/alt text in `src/content/cafe.ts` → `photos`.
 
-- story-owners.webp: Rhea and Kabir behind the counter (Story section)
-- gallery-1.webp: coffee counter with pendant lamps (large tile)
-- gallery-2.webp: window seats onto the street
-- gallery-3.webp: latte art close-up
-- gallery-4.webp: roasted beans
-- gallery-5.webp: evening string lights over seating
-- gallery-6.webp: pastry case
-- instagram-1..6.webp: six square posts (1080x1080) for the Instagram strip
-- Menu items: see FoodArt stand-ins (one photo per item if available)
+- Hero film: `pour.mp4` (landscape, ~1600px, 10–15s, no audio, H.264, < 2 MB) and `pour-m.mp4` (portrait 720×1280), plus a still for each (`pour-poster.webp`, `pour-poster-m.webp`). A slow pour into the café's own cup on a dark background works best.
+- `barista.webp`: the owners behind the counter (Story section)
+- `counter.webp` (large tile), `latte.webp`, `beans.webp`, `regulars.webp`, `terrace.webp`, `breakfast.webp`: gallery and Instagram strip
+- Menu items: the illustrations in `components/art/FoodArt.tsx` stay until there is one photo per item
