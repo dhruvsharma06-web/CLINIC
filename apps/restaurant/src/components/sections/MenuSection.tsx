@@ -64,7 +64,7 @@ export function MenuSection() {
         {/* Sticky tabs + veg filter */}
         <div className="sticky top-[4.6rem] z-30 -mx-4 mt-10 bg-wine-950/88 px-4 py-3 backdrop-blur-md sm:-mx-8 sm:px-8">
           <div className="flex items-center gap-3">
-            <div ref={tabs} className="no-bar relative flex min-w-0 flex-1 gap-1.5 overflow-x-auto" role="list" aria-label="Menu categories">
+            <div ref={tabs} className="no-bar relative flex min-w-0 flex-1 gap-1.5 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] lg:pr-0 lg:[mask-image:none]" role="list" aria-label="Menu categories">
               {menu.categories.map((c) => (
                 <a
                   key={c.id}
